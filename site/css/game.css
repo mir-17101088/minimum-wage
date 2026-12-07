@@ -1,0 +1,115 @@
+/* Games (Slice 4): the pinned panel, the stage host, options, the commit row, the out zone and the sheet. Ported from the 2.16 prototype onto the kit tokens
+   (paper, ink, rule); one accent only (the gold = the worker's money; selection is ink, never a second colour). Phones first: every size below was
+   set for 320x568 (ARCHITECTURE section 4 pixel budget). Without JS none of this shows: .game__live stays hidden until boot.js adds .is-live. */
+
+.game:not(.is-live) .game__live { display: none; }
+.game.is-live .game__summary { display: none; }
+.game__live { max-width: 440px; margin: 1.25rem auto 0; font-family: var(--sans); color: var(--text); }
+.game .stage-host, .game .game-fieldset, .game button { box-sizing: border-box; }
+
+/* The run wrapper holds the sticky panel; the out zone (receipt) follows it and scrolls normally */
+.game__run { position: relative; }
+.game__panel {
+  position: sticky; top: var(--mast); display: flex; flex-direction: column; gap: 4px; padding-top: 8px; padding-bottom: 8px;
+  min-height: calc(100vh - var(--mast) - 8px); min-height: calc(100svh - var(--mast) - 8px);
+  background: var(--paper);
+}
+.readout-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 36px; padding: 0 2px; }
+.readout-text { font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--text); border-radius: 2px; padding: 1px 4px; transition: background-color 160ms ease-out; }
+.readout-text.readout-flash { background: var(--gold-soft); }
+
+/* Stage host: the picture flexes 180..260 (224 at 320x568); Real Android visible heights below 568 give height to the readout and row, never to them */
+.stage-host {
+  position: relative; width: 100%; flex: 1 1 220px; min-height: 180px; max-height: 260px; overflow: hidden;
+  background: #202533; border: 1px solid var(--rule); touch-action: pan-y;
+}
+@media (max-height: 600px) { .game .stage-host { flex-basis: 214px; } }
+@media (max-height: 560px) { .game .stage-host { flex-basis: 144px; min-height: 144px; } }
+
+/* Stop 1: the bills read as a flat ledger, then the same chips light in turn over the stage while the notes peel */
+.bill-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.bill-chip { font-size: 13px; font-weight: 600; line-height: 1.25; padding: 3px 2px; color: var(--text); transition: background-color 180ms ease-out, color 180ms ease-out; }
+.bills-sum { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.bill-overlay { position: absolute; left: 6px; right: 6px; top: 6px; z-index: 4; display: flex; flex-wrap: wrap; gap: 4px; cursor: pointer; transition: opacity 400ms ease-out; pointer-events: auto; }
+.bill-overlay.is-done { opacity: 0; }
+.bill-overlay .bill-chip { font-size: 11px; padding: 3px 7px; background: rgba(36, 40, 50, .82); color: #cfd4dc; border: 1px solid #4b5262; border-radius: 2px; }
+.bill-overlay .bill-chip.is-lit { background: var(--gold); color: var(--text); border-color: var(--gold); }
+
+/* Fieldset: 2-line legend (44), options (148), commit row (44) */
+.game-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.game-legend { width: 100%; padding: 0; margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.35; min-height: 44px; color: var(--text); }
+.game-legend:focus { outline: none; }
+.game-legend:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.options-list { display: flex; flex-direction: column; gap: 8px; min-height: 148px; }
+.opt-btn {
+  width: 100%; min-height: 44px; padding: 0 12px; border-radius: var(--radius-ctl); border: 1.5px solid var(--gray-3); background: #fff; color: var(--text);
+  font: 600 14px/1.2 var(--sans); text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; display: flex; align-items: center; touch-action: pan-y;
+}
+.opt-btn:hover { background: var(--paper-2); }
+.opt-btn::before { content: ""; flex: 0 0 auto; width: 14px; height: 14px; margin-right: 8px; border-radius: 50%; border: 1.5px solid var(--gray-4); background: transparent; box-sizing: border-box; }
+.options-list:not([data-dots="on"]) .opt-btn::before { display: none; }
+.opt-btn.is-selected { background: var(--paper-2); border: 2px solid var(--text); padding: 0 11.5px; }
+.opt-btn.is-selected::before {
+  border-color: var(--text); background: var(--text) no-repeat center / 8px 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.4 4.2 3.3 6 6.7 2' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+.opt-btn:focus-visible, .back-btn:focus-visible, .pay-btn:focus-visible, .seg-pill:focus-visible, .try-btn:focus-visible,
+.ending-lead:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.action-row { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.back-btn { min-width: 72px; min-height: 44px; padding: 0 10px; border-radius: var(--radius-ctl); border: 1.5px solid var(--gray-3); background: transparent; color: var(--text); font: 600 13px/1 var(--sans); cursor: pointer; touch-action: pan-y; }
+.back-btn[hidden] { display: none; }
+.pay-btn {
+  position: relative; flex: 1; min-height: 44px; padding: 0 12px; border-radius: var(--radius-ctl); border: 2px solid var(--text); background: var(--text); color: #fff;
+  font: 700 13.5px/1 var(--sans); cursor: pointer; overflow: hidden; touch-action: pan-y; display: flex; align-items: center; justify-content: center; white-space: nowrap;
+}
+.pay-btn.is-reset { background: #fff; color: var(--text); }
+.pay-fill { position: absolute; top: 0; left: 0; bottom: 0; width: 0%; background: rgba(255, 255, 255, .24); pointer-events: none; }
+.pay-btn.is-reset .pay-fill { background: rgba(16, 24, 40, .12); }
+.pay-label { position: relative; z-index: 1; overflow: hidden; text-overflow: ellipsis; }
+
+/* Ending area (stop 8): the focus line, then "Try other choices" (44) */
+.ending-lead { margin: 0 0 6px; font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--text); border-radius: 2px; }
+.ending-ww, .ending-body { margin: 0 0 6px; font-size: 12.5px; line-height: 1.3; color: var(--text-2); }
+.try-btn { width: 100%; min-height: 44px; padding: 0 12px; border-radius: var(--radius-ctl); border: 1.5px solid var(--text); background: #fff; color: var(--text); font: 700 14px/1 var(--sans); cursor: pointer; touch-action: pan-y; }
+
+/* Below the fold: the out zone (receipt mirror, notes) */
+.game__out { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+.ending-panel { display: flex; flex-direction: column; gap: 10px; }
+.subhead { margin: 4px 0 0; font-size: 13px; font-weight: 700; color: var(--text); }
+.ww-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.45; }
+.receipt-card { background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.receipt-head { font-size: 12px; font-weight: 700; color: var(--text-2); border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+.receipt-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }
+.receipt-row strong { white-space: nowrap; flex-shrink: 0; }
+.receipt-row--total { border-top: 1px solid var(--rule); padding-top: 6px; margin-top: 2px; }
+.stage-caption { margin: 0; font-size: 12px; line-height: 1.45; color: var(--text-2); }
+.stage-caption a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+.receipt-cue { display: block; width: 100%; margin: -8px 0 -16px; padding: 12px 0; border: 0; background: transparent; font: 600 12px/20px var(--sans); color: var(--text-2); text-align: center; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; touch-action: pan-y; }
+.receipt-card { scroll-margin-top: calc(var(--mast) + 12px - 4rem); } /* the kit's html scroll-padding-top (4rem) adds to it */
+
+.seg-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg-pill { flex: 1 1 auto; min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: var(--radius-ctl); border: 1.5px solid var(--gray-3); background: #fff; color: var(--text); font: 600 12.5px/1.1 var(--sans); cursor: pointer; touch-action: pan-y; white-space: nowrap; }
+.seg-pill.is-on, .seg-pill[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #fff; }
+
+/* R12-1: the display rules above beat the UA [hidden] rule (the E4 loan row stayed a 67 px gap) */
+.game [hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) { .game *, .game *::before, .game *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; } }
+.reduced-motion .game *, .reduced-motion .game *::before, .reduced-motion .game *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+
+
+/* The game owns the bottom of the screen while it is in view: the kit's back-to-top button steps aside (boot.js toggles .game-on) */
+.game-on .to-top, .game-on .to-top.is-on, .close-on .to-top, .close-on .to-top.is-on { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* Tall screens: the panel is as tall as its content (no empty band under the commit row); short phones keep the full-screen fit */
+@media (min-height: 700px) { .game__panel { min-height: 0; } }
+
+/* ===== Game 2 (Slice 5): the factory lead-in stage, the interval meter, the stack-inspect cue, party cards ===== */
+
+/* Lead-in: the three beat cards (plain prose) before the game panel.
+ */
+.g2-lead { position: relative; }
+.g2-lead .band, .g2-lead .beat { position: relative; background: var(--paper); }
+.g2-lead .beat { padding: 6px 0 10px; }
+/* (Task 7: Game 2's old panel, meter, stack-inspect cue, party cards and sheet rows are gone with the 2D picture; its sketch shell is css/g2.css.) */

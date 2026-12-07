@@ -1,0 +1,1290 @@
+{
+ "_meta": {
+  "version": "COPY v2 (step 2.12), 3 Dec 2026",
+  "doc": "internal/design/COPY.md",
+  "numbers": "internal/analysis/verified-numbers.json v2.1 (ids in _ids; var: = live value from the game state; oracle: = game oracle; the v2.1 ids from JSON_V2_1_PROPOSAL are approved, GC-23, 3 Dec 2026)",
+  "templates": "{name} = live value filled by the view; {{name}} = editorial slot to fill before publishing",
+  "keys": "Game 1 readout, ending, went-without and receipt keys (bal.*, end.*, ww.*, rc.*) and Game 2 readout and carried keys (r.*, cf.*, cw.*, cb.*) keep the bare ids the Snap uses (GAME_SPEC 4, OWNER_GAME_SPEC 4)"
+ },
+ "bal.borrowed": "Owes {owed} plus interest",
+ "bal.even": "Nothing left",
+ "bal.left": "{left} left",
+ "bal.short": "{short} short",
+ "bal.start": "Her pay: Tk 17,000 gross, for four",
+ "c12.alt": "A ladder of living-wage measures in Tk a month, with the Tk 17,000 wage as a gold marker. For a family of four, one wage of Tk 17,000 covers about 58% of CPD's Tk 29,353 poverty line; two wages pass it but stop about Tk 4,250 short of CPD's Tk 38,243 decent-life cost. Tk 17,000 clears the ~Tk 11,472 food basket for four and falls short of GLWC's 2025 estimates of Tk 25,166 and Tk 30,459 a month per worker.",
+ "c12.ann1": "Two wages clear the poverty line but miss a decent life by about Tk 4,250.",
+ "c12.ann2": "Tk 17,000 covers the food basket on paper, but no living-wage benchmark.",
+ "c12.lad.wage": "One wage",
+ "c12.lad.wage2": "Two wages",
+ "c12.lad.pl": "Poverty line",
+ "c12.lad.dl": "Decent life",
+ "c12.lad.wfp": "Food basket",
+ "c12.lad.diet": "Healthy diet",
+ "c12.lad.sat": "Living wage, satellite cities",
+ "c12.lad.dhaka": "Living wage, Dhaka",
+ "c12.lad.short": "~{gap} short",
+ "c12.lad.short2": "Two wages: ~{gap} short",
+ "c12.lad.spare": "~{gap} to spare",
+ "c12.lad.hl": "A family of four",
+ "c12.lad.hr": "Per worker",
+ "c12.lad.unit": "Tk thousand a month",
+ "c12.chip.food": "Food only, family of four",
+ "c12.chip.ours": "Our calculation",
+ "c12.chip.worker": "Per worker",
+ "c12.end.pl": "about 58% covered",
+ "c12.lab.glwc": "2025 estimate, per worker",
+ "c12.mark.wfp": "food only",
+ "c12.note": "Sources: CPD, 18 Nov 2026; WFP market monitor, June 2026 (Tk 2,868 a person; Tk 11,472 is our times four); GLWC, 2025 estimates. The ~Tk 19,200 healthy diet is our calculation from a Daily Star conversion of an FAO figure. CPD's and GLWC's per-worker figures assume 1.58 earners in a family of four.",
+ "c12.row.diet": "Healthy diet for four, ~Tk 19,200, our calculation",
+ "c12.row.dl": "Decent life, family of four (CPD), Tk 38,243",
+ "c12.row.glwc_dhaka": "GLWC Dhaka city, Tk 30,459",
+ "c12.row.glwc_sat": "GLWC satellite cities, Tk 25,166",
+ "c12.row.one": "One wage, Tk 17,000",
+ "c12.row.pl": "Poverty line, family of four (CPD), Tk 29,353",
+ "c12.row.two": "Two wages, Tk 34,000",
+ "c12.row.wfp": "WFP food basket, ~Tk 11,472",
+ "c12.s1.axis": "Tk thousand",
+ "c12.s1.sub": "For a family of four in Dhaka, Tk a month, October 2026 prices",
+ "c12.s2.sub": "Tk a month; each row's basis is named",
+ "c12.tbl.col1": "Yardstick",
+ "c12.tbl.col2": "Tk a month",
+ "c12.tbl.col3": "Basis",
+ "c12.tbl.col4": "Source",
+ "c12.tip.diet": "About Tk 160 a person a day × 4 × 30 days, 2025 prices: our calculation from a Daily Star conversion of an FAO figure. Tk 17,000 covers about 89%.",
+ "c12.tip.dl": "CPD's cost of a basic but decent life for four, October 2026 prices. CPD's Tk 24,204 per earner assumes 1.58 earners.",
+ "c12.tip.glwc_dhaka": "Global Living Wage Coalition, 2025 estimate. Per worker, assuming 1.58 earners in a family of four. Tk 17,000 covers about 56%.",
+ "c12.tip.glwc_sat": "Global Living Wage Coalition, 2025 estimate. Per worker, assuming 1.58 earners in a family of four. Tk 17,000 covers about 68%.",
+ "c12.tip.pl": "CPD's poverty line for four in Dhaka, October 2026 prices: Tk 7,338 a person × 4.",
+ "c12.tip.wfp": "4 × Tk 2,868 a person (WFP market monitor, June 2026). Tk 17,000 covers about 148%.",
+ "c12.title": "One wage falls short of every living-wage measure",
+ "c3.alt": "Sector minimum wages, highest first: tannery Tk 18,001, sawmills Tk 17,900, then garments at the proposed Tk 17,000, third of 27; at Tk 12,500 garments ranked tenth.",
+ "c3.ann1": "Garments would rank third of the 27 sectors we compared.",
+ "c3.ann2": "At Tk 12,500 they ranked 10th.",
+ "c3.chip.rmg": "Proposed, not yet gazetted",
+ "c3.guide": "Tk 12,500, the old garment minimum",
+ "c3.note.wfp": "12 of the 27 minimums, the old garment one included, buy WFP's ~Tk 11,472 food basket for four, on paper.",
+ "c3.row.S001": "Tannery",
+ "c3.row.S002": "Sawmills",
+ "c3.row.S003": "Construction and wood",
+ "c3.row.S004": "Ship-breaking",
+ "c3.row.S005": "Pharmaceuticals",
+ "c3.row.S006": "Cold storage",
+ "c3.row.S007": "Hotels and restaurants",
+ "c3.row.S008": "Rubber",
+ "c3.row.S009": "Hosiery",
+ "c3.row.rmg": "Garments (RMG)",
+ "c3.rug.hi": "Leather goods Tk 11,900",
+ "c3.rug.label": "17 other sectors",
+ "c3.rug.lo": "Tea gardens: Tk 170 a day",
+ "c3.source": "Source: Minimum Wage Board gazettes, 2018-2026, compiled by The Daily Star. Lowest regular grade, highest area tier.",
+ "c3.sub": "Entry-level legal minimum, Tk per worker a month: the rate set, not what is paid",
+ "c3.tbl.col1": "Sector",
+ "c3.tbl.col2": "Entry wage, Tk a month",
+ "c3.tbl.col3": "Note",
+ "c3.tip.tea": "Tk 170 a day; plotted at ~Tk 4,420, a 26-day month, our illustration",
+ "c3.title": "At Tk 17,000, garment workers would rank third of 27 sectors",
+ "c4.alt": "From Tk 17,000 to Tk 25,166, counting only sewing time adds about 8 US cents to a shirt landed in the US; counting the whole wage bill adds about 35 to 46 cents, if buyers pay the full cost.",
+ "c4.ann1": "Counted by sewing time, about 8 cents; by the whole wage bill, about 35 to 46.",
+ "c4.axis.head": "Tk 17,000, the proposed minimum",
+ "c4.axis.note": "Up to about $1 with the retailer's mark-up",
+ "c4.axis.unit": "US cents added per shirt",
+ "c4.lane1": "Tk 25,166, living wage around Dhaka (GLWC, 2025 estimate)",
+ "c4.lane2": "Tk 32,000, workers' representatives' opening proposal (9 Nov)",
+ "c4.note": "Our estimate, using BGMEA's 12-15% labour share.",
+ "c4.row.m1": "Sewing time only",
+ "c4.row.m2": "The whole wage bill",
+ "c4.sub": "From Tk 17,000 to Tk 25,166: US cents added to a shirt that leaves the factory at $3.50 and sells for $10, landed in the US, duty included, if buyers pay the full cost. Estimates.",
+ "c4.tbl.col1": "Wage step",
+ "c4.tbl.col2": "Counted as",
+ "c4.tbl.col3": "US cents added per shirt",
+ "c4.tbl.factory": "At the factory, about 7 to 36 cents",
+ "c4.title": "A living wage would add about 8 to 46 cents to a US T-shirt, depending on what you count",
+ "c4.val1.m1": "~8¢",
+ "c4.val1.m2": "~35 to ~46¢",
+ "c4.val2.m1": "~15¢",
+ "c4.val2.m2": "~64 to ~84¢",
+ "close.aria": "Her pay, Tk 17,000, as 17 notes of Tk 1,000. The month needs {total}. Already going without: {ww}.",
+ "close.caption.default": "Her month, with the first choice at every stop",
+ "close.caption.played": "Her month, as you left it in the game",
+ "close.label.short": "No money behind it",
+ "close.label.spent": "Spent",
+ "close.label.ww": "Already going without",
+ "end.E1": "She borrows {borrowed} to cover the gap. She owes {owed}, plus interest.",
+ "end.E2": "The month needs {total}. Her pay is Tk 17,000. {short} has no money behind it.",
+ "end.E3": "Even with less food, the month needs {total}. {short} has no money behind it.",
+ "end.E4": "They reach the end of the month without borrowing, but only by going without.",
+ "end.E4_food": "The {left} left cannot buy back about Tk 6,700 of food.",
+ "factory.caption.fob": "Our estimate: a basic 200 GSM tee at $3.50 to a US buyer (Daily Star market survey, Nov 2026; cost shares from Rajib et al. 2023).",
+ "ft.copy": "© 2026 The Daily Star. All rights reserved.",
+ "ft.credit.additional": "Additional reporting: Tarek Hossain and Abir Ayon",
+ "ft.credit.data": "Data: Jahin",
+ "ft.credit.design": "Design and development: Mir Rownak",
+ "ft.credit.reporting": "Reporting: Zyma Islam",
+ "g1.chip.lpg": "Cooking gas Tk 2,350",
+ "g1.chip.power": "Electricity Tk 816",
+ "g1.chip.rent": "Rent ~Tk 6,000",
+ "g1.chip.soap": "Soap Tk 570",
+ "g1.chip.water": "Water Tk 200",
+ "g1.composite": "Zorina is a composite, not a real person. Shops and prices are illustrative.",
+ "g1.counter.left": "left",
+ "g1.counter.start": "pay",
+ "g1.end.try": "Try other choices",
+ "g1.flag.short": "Short {short}",
+ "g1.floor": "Even at the lowest prices we found, rent, cooking gas, electricity, soap and WFP's minimum food basket alone cost about Tk 19,250, more than Tk 17,000, before any medicine, schooling or phone.",
+ "g1.how": "Tap a choice to see what it leaves her, then pay.",
+ "g1.handoff.in": "Payday. Tk 17,000 in Zorina's hand, and a long walk home. Every stall wants a share. You choose what she pays for.",
+ "g1.handoff.out": "That was one month. The next one starts the same way: the same Tk 17,000, the same stalls.",
+ "g1.intro": "Payday: her first month's pay at the new minimum. Walk home with a worker like Zorina and choose what the money pays for.",
+ "g1.legend.s1": "Payday at the factory gate. Rent and bills come first.",
+ "g1.legend.s2": "The bazaar. How much food for the four of them this month?",
+ "g1.legend.s3": "The pharmacy. Her father's diabetes: insulin, medicine and tests?",
+ "g1.legend.s4": "The stationery stall. Her sister's school costs this month?",
+ "g1.legend.s5": "A footpath stall. It is winter: warm clothes for the family?",
+ "g1.legend.s6": "The top-up kiosk. Her phone, for work and family: which pack?",
+ "g1.legend.s7": "A samity, a local lending group. Borrow the gap?",
+ "g1.legend.s8": "Home: one rented room in a tin shed in Tongi.",
+ "g1.loan_note": "The samity loan is illustrative: a loan from a local lending group; terms vary.",
+ "g1.nojs.note": "This game needs JavaScript. Here is the month with the first choice at every stop.",
+ "g1.opt.s1.fixed": "Take the pay, Tk 9,936",
+ "g1.opt.s2.cut": "Less food, Tk 4,760",
+ "g1.opt.s2.enough": "Enough food, Tk 11,472",
+ "g1.opt.s3.full": "All three, Tk 2,500",
+ "g1.opt.s3.insulin": "Insulin only, Tk 415",
+ "g1.opt.s3.none": "Nothing this month",
+ "g1.opt.s4.none": "Not this month",
+ "g1.opt.s4.paid": "School costs, Tk 1,511",
+ "g1.opt.s5.all": "For all four, Tk 1,550",
+ "g1.opt.s5.none": "Not this winter",
+ "g1.opt.s5.some": "All but hers, ~Tk 1,250",
+ "g1.opt.s6.lapse": "No phone pack",
+ "g1.opt.s6.p299": "2 GB pack, Tk 299",
+ "g1.opt.s6.p599": "40 GB pack, Tk 599",
+ "g1.opt.s7.no": "Go home short",
+ "g1.opt.s7.yes": "Borrow {short}",
+ "g1.opt.s8.again": "Walk again",
+ "g1.pill.father.full": "Full care",
+ "g1.pill.father.insulin": "Insulin only",
+ "g1.pill.father.none": "None",
+ "g1.pill.food.cut": "Less food",
+ "g1.pill.food.enough": "Enough food",
+ "g1.pill.loan.no": "Goes home short",
+ "g1.pill.loan.yes": "Borrows the gap",
+ "g1.pill.phone.lapse": "No pack",
+ "g1.pill.phone.p299": "Tk 299",
+ "g1.pill.phone.p599": "Tk 599",
+ "g1.pill.school.none": "Not paid",
+ "g1.pill.school.paid": "Paid",
+ "g1.pill.winter.all": "All four",
+ "g1.pill.winter.none": "None",
+ "g1.pill.winter.some": "All but hers",
+ "g1.prices_note": "Shops and prices are illustrative, based on Dhaka market reports, mostly Nov 2026. Rent (~) is an estimate.",
+ "g1.s1.line": "Payday at the factory gate. Rent and bills first.",
+ "g1.s2.line": "The bazaar. How much food for four?",
+ "g1.s3.line": "The pharmacy. Her father's insulin, medicine and tests?",
+ "g1.s4.line": "The stationery stall. Her sister's school costs?",
+ "g1.s5.line": "A footpath stall. Winter clothes for the family?",
+ "g1.s6.line": "The top-up kiosk. Which phone pack?",
+ "g1.s7.line": "A samity, a local lending group. Borrow the gap?",
+ "g1.s8.line": "Home: one rented room in Tongi.",
+ "g1.sheet.aria": "What this month asks of her: change any choice",
+ "g1.sheet.head": "What this month asks of her",
+ "g1.sheet.row.father": "Her father's care",
+ "g1.sheet.row.food": "Food",
+ "g1.sheet.row.loan": "The gap",
+ "g1.sheet.row.phone": "Phone",
+ "g1.sheet.row.school": "School",
+ "g1.sheet.row.winter": "Winter clothes",
+ "g1.sheet.status": "{readout}. {ending}",
+ "g1.sheet.sub": "Change any choice. The prices stay the same.",
+ "g1.skip": "Skip the game",
+ "g1.sources.col1": "Item",
+ "g1.sources.col2": "In the game",
+ "g1.sources.col3": "Reported range",
+ "g1.sources.col4": "Source and date",
+ "g1.sources.head": "Prices and sources",
+ "g1.stage.aria": "Game: A month on Tk 17,000",
+ "g1.title": "A month on Tk 17,000",
+ "g1.ui.commit_no": "Go home",
+ "g1.ui.commit_yes": "Borrow {short}",
+ "g1.ui.if": "If she pays: {readout}",
+ "g1.ui.if_loan": "If she borrows: {readout}",
+ "g1.ui.if_noloan": "If she goes home: {readout}",
+ "g1.ui.if_none": "If she goes without: {readout}",
+ "g1.ui.pay": "Pay {cost}",
+ "g1.ui.pay_none": "Buy nothing here",
+ "g2.button.again": "Start again",
+ "g2.caption.F1": "The new minimum (a board recommendation, effective 1 December; the gazette is pending) raises all four grades. For a factory of 300 workers that is at least Tk 13.5 lakh more a month. Per shirt, from Tk 12,500, it is roughly 4 to 23 US cents (about Tk 5 to Tk 28), depending on whose pay you count; BGMEA puts it at about 10 cents. Once gazetted, the minimum wage is the law.",
+ "g2.caption.F2": "Kabir can ask for 10 cents more a shirt, the industry's own estimate: $3.60. If he asks, the buyer says no. Two in three (67.11%) surveyed factories reported no price increase from buyers (STITCH Consortium/BRAC University survey, via The Daily Star, 23 Nov 2026). One US buyer asked one factory for 3 cents off (Reuters, 4 Nov 2026): $3.47. $3.50 is our estimate from a Daily Star market survey (Nov 2026).",
+ "g2.caption.F3": "The Global Living Wage Coalition (GLWC) puts a living wage around Dhaka at about Tk 25,166 a worker (2025 estimate). On top of Tk 17,000, at the factory price, that is about 7 to 36 US cents (about Tk 8 to Tk 45) a shirt. Separately, workers' representatives proposed Tk 32,000 to the wage board.",
+ "g2.caption.N12": "What the new minimum adds, from Tk 12,500 (the wage when those margins were reported): about 1% to 6.5%",
+ "g2.caption.N13": "What a living wage would add, also from Tk 12,500: about 3% to 17%",
+ "g2.caption.footnote": "The margins' bases are not published and are not like for like. These are reported figures, not Kabir's.",
+ "g2.caption.margins": "Reported margins: 2-3% (one factory chief, to Reuters) to 7.34% (2024, STITCH/BRAC University study, via The Daily Star). The basis of each is not stated.",
+ "g2.caption.meter_title": "The raise and the margins factories report (share of the factory price)",
+ "g2.caption.shares": "Shares of the factory price: materials 75-80%, wages 12-15% (BGMEA, via Daily Waadaa). Kabir is a composite; the $3.47 price is a game option, illustrative.",
+ "g2.composite": "Kabir is a composite, not a real factory owner. The figures are reported or estimated, not his.",
+ "g2.handover": "How much would a higher wage add to each shirt? It depends on how you count labour. The chart below shows both.",
+ "g2.handoff.in": "Now step through the factory gate. Kabir pays 300 workers like Zorina, and a buyer abroad sets his price.",
+ "g2.handoff.out": "Kabir's sums come down to one question: who pays for a higher wage? The chart below shows what it would add to a shirt.",
+ "g2.nojs.note": "This game needs JavaScript. Here is one path through Kabir's game: the buyer says no, and Kabir pays the new minimum.",
+ "g2.skip": "Skip the game",
+ "g2.stage.aria": "Game: The factory owner's calculations",
+ "g2.title": "The factory owner's calculations",
+ "hero.byline": "By Zyma Islam",
+ "hero.dek": "The wage board has recommended Tk 17,000 a month for entry-level garment workers: follow one worker's month, then a factory owner's sums on each T-shirt.",
+ "hero.h1": "Tk 17,000: A wage increase, but can a family make ends meet?",
+ "method.composites": "Zorina and Kabir are composites, not real people. Zorina stands for an entry-grade worker who is the only earner for her parents and younger sister; Kabir for the owner of a 300-worker factory making basic T-shirts. Their stops, shops and choices are illustrative.",
+ "method.cpd": "CPD's figures (18 November 2026, October 2026 prices) are Tk 29,353 for a family of four in Dhaka to stay above the poverty line, Tk 38,243 for a basic but decent life, and Tk 24,204 per earner, which assumes 1.58 earners in a family of four. The 58%, the two-wage figures and the gaps are our arithmetic; CPD ran no single-earner case. Zorina is her family's only earner, so per-earner and per-worker figures understate what her household needs.",
+ "method.diet": "The healthy diet, about Tk 19,200 for four, is our calculation from a Daily Star conversion of an FAO figure: about Tk 160 a person a day, times four, times 30 days, at 2025 prices.",
+ "method.floor": "Even at the lowest prices we found, rent, cooking gas, electricity, soap and WFP's minimum food basket alone cost about Tk 19,250, more than Tk 17,000, before any medicine, schooling or phone. The game's cheapest months balance only by cutting food below that basket and dropping her father's medicine and tests.",
+ "method.food": "\"Enough food\" costs WFP's minimum food basket for four: Tk 2,868 a person a month (June 2026 market monitor) times four, about Tk 11,472. \"Less food\" is a cheaper basket at TCB's Dhaka prices of 26 Nov 2026 that gives about two-thirds of the daily energy an adult needs.",
+ "method.game1": "Game prices are illustrative, based on Dhaka market reports, Nov 2026, and usually at the high end of each reported range. Rent, about Tk 6,000 for one room, is an estimate that still needs reporting. She walks to work, so there is no transport cost. Winter clothes are a one-off cost, charged in this winter month.",
+ "method.game2": "Game 2 follows one $3.50 shirt. Before the raise, wages take 42 cents of it, the low end of BGMEA's 12-15% labour share of the factory price (BGMEA, via Daily Waadaa, 28 Nov 2026), and Kabir keeps about 26 cents, the 7.34% margin reported for 2024. Materials and running costs, about $2.82, are the rest and are held fixed; materials alone are 75-80% of the price. At Tk 17,000 wages take about 57 cents, and at a living wage (Tk 25,166) about 85 cents. The higher end of the labour share would make every outcome worse for Kabir. The margins' bases are not published, so Kabir's figures are estimates for a factory like his, not any factory's accounts. The $3.60 price is illustrative: 10 cents is the industry's own estimate, and the size of the increases some factories got is not reported. The $3.47 price rests on one US buyer's request to one factory (Reuters, 4 Nov 2026).",
+ "method.glwc": "The Global Living Wage Coalition's Tk 25,166 is its estimate for the satellite cities around Dhaka, and its Tk 30,459 is for Dhaka city. Both are 2025 estimates per worker, also assuming 1.58 earners in a family of four.",
+ "method.head": "How we did this",
+ "method.landed": "Landed figures add US duty (16.5%, plus a 10% Section 301 tariff that is under court challenge) and customs fees (0.47%) to the extra factory cost, and assume buyers pay the full cost. \"Up to about $1\" assumes the retailer keeps its usual percentage mark-up, as implied by our $10 example. We use Tk 124.75 to the US dollar (Bangladesh Bank, 26 November 2026).",
+ "method.loan": "No source gives the samity loan's terms, so it is illustrative. She borrows exactly the gap and owes that amount rounded up to the next Tk 100, plus interest; we print no rate.",
+ "method.sectors": "Sector minimums are entry-level legal rates from Minimum Wage Board gazettes dated 2018 to 2026: the lowest regular grade at the highest area tier (for ship-breaking, Grade 4). Tea gardens pay Tk 170 a day; the ~Tk 4,420 month assumes 26 working days and is our illustration.",
+ "method.shirt": "$3.50 is our estimate for a basic 200 GSM cotton T-shirt sold to a US buyer, from a Daily Star market survey (Nov 2026; {{survey details}}); it is at the top of published ranges ($2.20-4.80). Cost shares are from Rajib et al. 2023, scaled to a 200 GSM shirt. \"Sewing time only\" assumes about 12.5 paid minutes a shirt; \"the whole wage bill\" uses BGMEA's 12-15% labour share of the factory price.",
+ "method.stitch": "The 31% rise in factories' wage costs, the margins of 12.61% (2022) and 7.34% (2024), and the two in three (67.11%) surveyed factories with no price increase from buyers come from a STITCH Consortium/BRAC University study, as reported in The Daily Star's Slow Reads (23 Nov 2026). The 2-3% margin is one factory chief's figure, given to Reuters (4 Nov 2026).",
+ "method.wage": "Tk 17,000 is the gross minimum for the entry grade (Grade 4), recommended by the Minimum Wage Board in a 4-2 vote on 24-25 November 2026, to take effect on 1 December. The draft gazette and a 14-day objection window are pending, and the first payment comes with January 2027 salaries. The higher grades get Tk 19,200 to Tk 21,500.",
+ "rc.borrowed": "Borrowed from the samity",
+ "rc.father": "Her father's care",
+ "rc.fixed": "Rent (~), cooking gas, electricity, water, soap",
+ "rc.food": "Food for four",
+ "rc.head": "The month for a household like Zorina's",
+ "rc.left": "Left over",
+ "rc.none": "none",
+ "rc.owed": "Owed: {owed}, plus interest",
+ "rc.phone": "Phone pack, 30 days",
+ "rc.school": "Her sister's school",
+ "rc.short": "No money behind it",
+ "rc.total": "The month needs",
+ "rc.wage": "Her pay (gross, recommended by the wage board)",
+ "rc.winter": "Winter clothes (one-off)",
+ "seo.about": "Minimum wage; Ready-made garments; Bangladesh",
+ "seo.author": "Zyma Islam",
+ "seo.contributor": "Mir Rownak",
+ "seo.description": "The wage board has recommended Tk 17,000 a month for entry-level garment workers: follow one worker's month, then a factory owner's sums on each T-shirt.",
+ "seo.jsonld": "{\"@context\": \"https://schema.org\", \"@type\": \"NewsArticle\", \"headline\": \"Tk 17,000: A wage increase, but can a family make ends meet?\", \"description\": \"The wage board has recommended Tk 17,000 a month for entry-level garment workers: follow one worker's month, then a factory owner's sums on each T-shirt.\", \"inLanguage\": \"en\", \"datePublished\": \"{{YYYY-MM-DD}}\", \"dateModified\": \"{{YYYY-MM-DD}}\", \"mainEntityOfPage\": \"{{https://final-url}}\", \"image\": [\"{{https://final-url}}/img/share-16x9.jpg\", \"{{https://final-url}}/img/share-4x3.jpg\", \"{{https://final-url}}/img/share-1x1.jpg\"], \"author\": [{\"@type\": \"Person\", \"name\": \"Zyma Islam\"}], \"contributor\": [{\"@type\": \"Person\", \"name\": \"Mir Rownak\", \"description\": \"Design and development\"}, {\"@type\": \"Person\", \"name\": \"Jahin\", \"description\": \"Data\"}, {\"@type\": \"Person\", \"name\": \"Tarek Hossain\", \"description\": \"Additional reporting\"}, {\"@type\": \"Person\", \"name\": \"Abir Ayon\", \"description\": \"Additional reporting\"}], \"publisher\": {\"@type\": \"Organization\", \"name\": \"The Daily Star\", \"url\": \"https://www.thedailystar.net\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"{{publisher logo url}}\"}}, \"isAccessibleForFree\": true, \"about\": [\"Minimum wage\", \"Ready-made garments\", \"Bangladesh\"], \"keywords\": \"minimum wage, garment workers, RMG, Bangladesh, cost of living, living wage, CPD, T-shirt prices\"}",
+ "seo.keywords": "minimum wage, garment workers, RMG, Bangladesh, cost of living, living wage, CPD, T-shirt prices",
+ "seo.og_description": "The wage board has recommended Tk 17,000 a month for entry-level garment workers: follow one worker's month, then a factory owner's sums on each T-shirt.",
+ "seo.og_image_alt": "Seventeen gold Tk 1,000 notes: a garment worker's Tk 17,000 monthly pay",
+ "seo.og_title": "Tk 17,000: A wage increase, but can a family make ends meet?",
+ "seo.publisher": "The Daily Star",
+ "seo.title": "Tk 17,000: A wage increase, but can a family make ends meet? | The Daily Star",
+ "seo.twitter_site": "@dailystarnews",
+ "src.fish.game": "Tk 130 (shown only)",
+ "src.item.fish": "Fish: 500 g of tilapia or pangas (part of enough food; not added to the total)",
+ "src.item.food_l1": "Enough food: core items, near WFP's minimum basket",
+ "src.item.food_l1_other": "Enough food: vegetables, fish, sugar, salt, spices and flour (the rest of WFP's basket)",
+ "src.item.food_l2": "Less food: a cheaper basket",
+ "src.item.insulin": "Her father's insulin: one 10 ml vial",
+ "src.item.loan": "Samity loan (illustrative)",
+ "src.item.lpg": "Cooking gas: one 12 kg LPG cylinder",
+ "src.item.meds": "Her father's other diabetes medicine and glucose strips",
+ "src.item.phone": "Phone: 30-day pack, 40 GB",
+ "src.item.phone_low": "Phone: cheaper 30-day pack, 2 GB and 350 minutes",
+ "src.item.power": "Electricity",
+ "src.item.rent": "Rent: one room in a tin-shed home near the factory (estimate)",
+ "src.item.school": "Her sister's school costs: tuition, books, stationery",
+ "src.item.soap": "Soap and cleaning",
+ "src.item.tests": "Her father's tests (blood, kidney, liver, ECG): a month's share",
+ "src.item.water": "Water",
+ "src.item.winter": "Winter clothes for four (one-off)",
+ "src.item.winter_some": "Winter clothes for three, not her own sweater (one-off, estimate)",
+ "src.loan.game": "The gap; owed rounded up to the next Tk 100, plus interest",
+ "src.loan.range": "No source found for the terms",
+ "story.H1": "A wage that does not cover a decent life",
+ "story.H2": "When prices rise faster than pay",
+ "story.H3": "What does a wage increase mean for a factory?",
+ "story.P1": "Zorina has just finished her shift at a garment factory in Tongi. Her monthly salary is Tk 17,000, the new minimum wage proposed for garment workers. As she leaves the factory, she begins thinking about how to make that money last until the next payday.",
+ "story.P10": "Other cost benchmarks tell a similar story. The minimum food basket for a family of four costs about Tk 11,472 a month (the World Food Programme’s Tk 2,868 per person in its June 2026 market monitor, times four). A Tk 17,000 wage can cover that basket on paper. But a healthy diet for the same family is estimated to cost about Tk 19,200, while the living-wage benchmark for workers in satellite cities around Dhaka is Tk 25,166 per worker (Global Living Wage Coalition, 2025 estimate).",
+ "story.P11": "In Dhaka city, the estimated living wage is Tk 30,459 per worker (2025 estimate).",
+ "story.P12": "These figures measure different things: some cover food alone, while others include housing and other basic needs. But they point to the same difficulty. A wage that can cover a basic food basket does not necessarily provide enough for a family to live decently.",
+ "story.P13": "The pressure is not unique to garment workers. A comparison of entry-level wages across selected sectors shows that minimum pay varies widely, with several sectors offering more than the previous RMG minimum. Under the proposed Tk 17,000 rate, garment workers would move closer to the top of that list, although the tannery and sawmill sectors have higher entry-level rates.",
+ "story.P14": "The gap between wages and living costs has been a recurring problem for garment workers. In a recent analysis for The Daily Star, researcher Shahidur Rahman traced how successive minimum-wage revisions have struggled to keep pace with the cost of living.",
+ "story.P15": "The sector’s minimum wage rose from Tk 627 in 1985 to Tk 12,500 in 2023. But higher nominal wages have not necessarily meant greater purchasing power. The analysis found that real wages in 2023 were 12–15% lower than in 2018, though it does not say whether that was before or after the December 2023 raise.",
+ "story.P18": "The pressure is also felt inside factories. The same analysis found that factories’ wage costs rose by 31%, while profit margins fell from 12.61% in 2022 to 7.34% in 2024. More than two-thirds of surveyed factories said they had received no price increase from buyers.",
+ "story.P19": "That brings the question beyond what workers need to earn. It also raises a question about how much buyers pay factories for the garments they produce, and how much room there is in those prices to improve wages.",
+ "story.P2": "She lives in a rented one-room tin-shed house with her parents and younger sister. She is the only earning member of the family. Rent, food, utility bills, healthcare and her sister’s education all depend on her monthly income.",
+ "story.P20": "Consider a garment factory with 300 workers, each earning the proposed minimum wage of Tk 17,000. The factory makes basic 200 GSM cotton T-shirts. If wages go up, the cost of making each shirt will also rise. But how much room does a factory have to absorb it?",
+ "story.P21": "The answer depends on how labour costs are calculated. One method counts only the time workers spend sewing a shirt. The other includes the wages of everyone involved in making it.",
+ "story.P23": "Under the first method, sewing labour costs about 10 cents per shirt when workers receive the previous minimum wage of Tk 12,500. At Tk 17,000, the cost would rise to around 14 cents. That is an increase of about four cents per shirt.",
+ "story.P24": "The second method takes a wider view. It considers the wages of all workers involved in production. <a href=\"https://www.reuters.com/business/retail-consumer/wage-unrest-tests-bangladesh-garment-industrys-low-cost-edge-2026-11-04/\">Reuters reported</a> that labour accounts for 10 to 13 percent of the industry's costs. Under the model's assumptions, higher wages would take up far more of the margins factories report. Raising wages further to a living-wage level or to the <a href=\"https://www.bssnews.net/others/447267\">Tk 32,000 workers' representatives proposed</a> would put even more pressure on those margins.",
+ "story.P25": "These figures are estimates, not actual financial records from any particular factory. The model assumes that buyers will continue to pay the same price. It does not account for changes in productivity, raw material and other costs, or any change in the price negotiated with buyers.",
+ "story.P27": "The model also looks at how much of the additional cost could be passed on to international buyers. If wages rose from Tk 17,000 to the living-wage benchmark for areas around Dhaka, about Tk 25,166, the cost of landing a T-shirt in the US, duty included, could rise by an estimated 8 to 46 cents. The exact increase depends on how labour costs are calculated.",
+ "story.P28": "If buyers cover the full additional cost, the price of a $10 T-shirt would rise by a relatively small amount: about 8 to 46 cents, or up to about $1 if the retailer also kept its usual percentage mark-up.",
+ "story.P29": "However, this does not mean every factory can easily afford higher wages or that buyers will agree to pay more. The impact also depends on production costs, productivity, the number of orders a factory receives and its ability to negotiate prices with buyers.",
+ "story.P3": "The choices in the game offer a glimpse of the difficult calculations a garment worker may face every month. Paying for one necessity can mean cutting back on another. And even after making those choices, there may not be enough left to cover every expense.",
+ "story.P30": "The figures show that the debate over workers' wages cannot focus on the minimum wage alone. The price international buyers pay for garments and how that money is shared across the supply chain also matter.",
+ "story.P31": "For Zorina, however, the question remains much more immediate: after a month of work, will her salary be enough to pay for the things her family needs?",
+ "story.P4": "The problem is not simply how carefully a worker spends. It is also how far the wage itself can stretch.",
+ "story.P5": "At Tk 17,000, Zorina’s salary would be higher than the previous garment-sector minimum of Tk 12,500. But it would still fall short of several estimates of what a family needs to live on.",
+ "story.P6": "The Centre for Policy Dialogue (CPD), using the upper poverty line for urban areas and updating it for inflation, estimated that a family of four in Dhaka would need around Tk 29,353 a month to stay above the poverty line in October 2026. If Zorina is the only earner, her proposed salary would cover just <mark class=\"hl--key\">58%</mark> of that amount.",
+ "story.P8": "A decent standard of living would cost more. CPD’s living-wage estimate is Tk 24,204 per earner. Even if there are two earning members in a family, their combined income of Tk 34,000 would remain below the implied family-level decent-living cost of about Tk 38,243.",
+ "ui.back": "Back",
+ "ui.haptics": "Vibration",
+ "ui.loading": "Loading the game",
+ "ui.sheet.close": "Close",
+ "ui.sound": "Sound",
+ "ww.father_all": "all her father's care",
+ "ww.fish": "fish",
+ "ww.food": "enough food",
+ "ww.head": "Already going without",
+ "ww.meds_tests": "her father's medicine and tests",
+ "ww.own_sweater": "her own sweater",
+ "ww.phone": "a phone pack",
+ "ww.reserve": "savings for emergencies",
+ "ww.school": "her sister's school fees and books",
+ "ww.winter": "warm clothes this winter",
+ "_ids": {
+  "bal.borrowed": [
+   "var:owed=oracle:game_paths.csv owed",
+   "g:loan"
+  ],
+  "bal.left": [
+   "var:left=oracle:game_paths.csv balance"
+  ],
+  "bal.short": [
+   "var:short=oracle:game_paths.csv short"
+  ],
+  "bal.start": [
+   "wage_g4"
+  ],
+  "c12.alt": [
+   "cov_pl_1",
+   "cpd_pl_family",
+   "gap_dl_2",
+   "cpd_dl_family",
+   "wfp_family",
+   "glwc_sat",
+   "glwc_dhaka"
+  ],
+  "c12.ann1": [
+   "cov_pl_2",
+   "gap_dl_2"
+  ],
+  "c12.ann2": [
+   "wage_g4",
+   "wfp_cov",
+   "glwc_sat_cov",
+   "glwc_dhaka_cov"
+  ],
+  "c12.end.pl": [
+   "cov_pl_1"
+  ],
+  "c12.lab.glwc": [
+   "glwc_sat",
+   "glwc_dhaka"
+  ],
+  "c12.note": [
+   "cpd_pl_family",
+   "wfp_pp",
+   "wfp_family",
+   "glwc_sat",
+   "fao_family",
+   "cpd_earners"
+  ],
+  "c12.row.diet": [
+   "fao_family"
+  ],
+  "c12.row.dl": [
+   "cpd_dl_family"
+  ],
+  "c12.row.glwc_dhaka": [
+   "glwc_dhaka"
+  ],
+  "c12.row.glwc_sat": [
+   "glwc_sat"
+  ],
+  "c12.row.one": [
+   "wage_g4"
+  ],
+  "c12.row.pl": [
+   "cpd_pl_family"
+  ],
+  "c12.row.two": [
+   "cov_pl_2",
+   "gap_dl_2",
+   "wage_2earn"
+  ],
+  "c12.row.wfp": [
+   "wfp_family",
+   "wfp_pp"
+  ],
+  "c12.s1.sub": [
+   "cpd_pl_family",
+   "cpd_dl_family"
+  ],
+  "c12.tip.diet": [
+   "fao_pp_day",
+   "fao_family",
+   "fao_cov"
+  ],
+  "c12.tip.dl": [
+   "cpd_dl_family",
+   "cpd_range_high"
+  ],
+  "c12.tip.glwc_dhaka": [
+   "glwc_dhaka",
+   "glwc_dhaka_cov",
+   "cpd_earners"
+  ],
+  "c12.tip.glwc_sat": [
+   "glwc_sat",
+   "glwc_sat_cov",
+   "cpd_earners"
+  ],
+  "c12.tip.pl": [
+   "cpd_pl_family",
+   "cpd_pl_pp"
+  ],
+  "c12.tip.wfp": [
+   "wfp_pp",
+   "wfp_family",
+   "wfp_cov"
+  ],
+  "c3.alt": [
+   "sector_S001",
+   "sector_S002",
+   "wage_g4",
+   "rmg_rank",
+   "rmg_rank_old",
+   "wage_old"
+  ],
+  "c3.ann1": [
+   "rmg_rank",
+   "sector_count"
+  ],
+  "c3.ann2": [
+   "rmg_rank_old",
+   "wage_old"
+  ],
+  "c3.chip.rmg": [
+   "wage_g4"
+  ],
+  "c3.guide": [
+   "wage_old"
+  ],
+  "c3.note.wfp": [
+   "sectors_clear_wfp",
+   "wfp_family"
+  ],
+  "c3.row.S001": [
+   "sector_S001"
+  ],
+  "c3.row.S002": [
+   "sector_S002"
+  ],
+  "c3.row.S003": [
+   "sector_S003"
+  ],
+  "c3.row.S004": [
+   "sector_S004"
+  ],
+  "c3.row.S005": [
+   "sector_S005"
+  ],
+  "c3.row.S006": [
+   "sector_S006"
+  ],
+  "c3.row.S007": [
+   "sector_S007"
+  ],
+  "c3.row.S008": [
+   "sector_S008"
+  ],
+  "c3.row.S009": [
+   "sector_S009"
+  ],
+  "c3.row.rmg": [
+   "wage_g4"
+  ],
+  "c3.rug.hi": [
+   "sector_S010"
+  ],
+  "c3.rug.label": [
+   "sector_count"
+  ],
+  "c3.rug.lo": [
+   "sector_S026",
+   "sector_tea_month"
+  ],
+  "c3.source": [
+   "rmg_rank"
+  ],
+  "c3.tip.tea": [
+   "sector_S026",
+   "sector_tea_month"
+  ],
+  "c3.title": [
+   "wage_g4",
+   "rmg_rank",
+   "sector_count"
+  ],
+  "c4.alt": [
+   "wage_g4",
+   "glwc_sat",
+   "glwc_sat_shelf",
+   "owner_ladder",
+   "glwc_sat_shelf_m2lo"
+  ],
+  "c4.ann1": [
+   "glwc_sat_shelf",
+   "owner_ladder",
+   "glwc_sat_shelf_m2lo"
+  ],
+  "c4.axis.head": [
+   "wage_g4"
+  ],
+  "c4.axis.note": [
+   "glwc_sat_shelf_markup"
+  ],
+  "c4.lane1": [
+   "glwc_sat"
+  ],
+  "c4.lane2": [
+   "demand_opening"
+  ],
+  "c4.note": [
+   "share_bgmea"
+  ],
+  "c4.sub": [
+   "wage_g4",
+   "glwc_sat",
+   "fob_tee",
+   "shelf_example",
+   "glwc_sat_shelf"
+  ],
+  "c4.tbl.factory": [
+   "glwc_sat_step_factory"
+  ],
+  "c4.title": [
+   "glwc_sat_shelf"
+  ],
+  "c4.val1.m1": [
+   "glwc_sat_shelf"
+  ],
+  "c4.val1.m2": [
+   "glwc_sat_shelf",
+   "owner_ladder",
+   "glwc_sat_shelf_m2lo"
+  ],
+  "c4.val2.m1": [
+   "owner_ladder",
+   "owner_ladder_M1_32000"
+  ],
+  "c4.val2.m2": [
+   "owner_ladder",
+   "owner_ladder_M2lo_32000",
+   "owner_ladder_M2hi_32000"
+  ],
+  "close.aria": [
+   "wage_g4",
+   "var:total=last Game 1 Snap",
+   "var:ww=ww.* list"
+  ],
+  "end.E1": [
+   "var:borrowed=oracle:game_paths.csv borrowed",
+   "var:owed=oracle:game_paths.csv owed",
+   "g:loan"
+  ],
+  "end.E2": [
+   "wage_g4",
+   "var:total=oracle:game_paths.csv total",
+   "var:short=oracle:game_paths.csv short"
+  ],
+  "end.E3": [
+   "var:total=oracle:game_paths.csv total",
+   "var:short=oracle:game_paths.csv short"
+  ],
+  "end.E4_food": [
+   "game_food_cut",
+   "game_e4_left",
+   "var:left=oracle:game_paths.csv left"
+  ],
+  "factory.caption.fob": [
+   "fob_tee"
+  ],
+  "g1.chip.lpg": [
+   "g:lpg"
+  ],
+  "g1.chip.power": [
+   "g:power"
+  ],
+  "g1.chip.rent": [
+   "g:rent"
+  ],
+  "g1.chip.soap": [
+   "g:soap"
+  ],
+  "g1.chip.water": [
+   "g:water"
+  ],
+  "g1.floor": [
+   "N06b",
+   "game_floor_wfp",
+   "wfp_family",
+   "wage_g4"
+  ],
+  "g1.loan_note": [
+   "g:loan"
+  ],
+  "g1.opt.s1.fixed": [
+   "game_fixed",
+   "g:rent",
+   "g:lpg",
+   "g:power",
+   "g:water",
+   "g:soap"
+  ],
+  "g1.opt.s2.cut": [
+   "g:food_l2"
+  ],
+  "g1.opt.s2.enough": [
+   "g:food_l1",
+   "g:food_l1_other",
+   "wfp_family"
+  ],
+  "g1.opt.s3.full": [
+   "g:insulin",
+   "g:meds",
+   "g:tests"
+  ],
+  "g1.opt.s3.insulin": [
+   "g:insulin"
+  ],
+  "g1.opt.s4.paid": [
+   "g:school"
+  ],
+  "g1.opt.s5.all": [
+   "g:winter"
+  ],
+  "g1.opt.s5.some": [
+   "g:winter_some"
+  ],
+  "g1.opt.s6.p299": [
+   "g:phone_low"
+  ],
+  "g1.opt.s6.p599": [
+   "g:phone"
+  ],
+  "g1.opt.s7.yes": [
+   "var:short=oracle:game_paths.csv borrowed",
+   "g:loan"
+  ],
+  "g1.pill.phone.p299": [
+   "g:phone_low"
+  ],
+  "g1.pill.phone.p599": [
+   "g:phone"
+  ],
+  "g1.prices_note": [
+   "game.price_policy",
+   "g:rent"
+  ],
+  "g1.sheet.status": [
+   "var:readout=bal.*",
+   "var:ending=end.*"
+  ],
+  "g1.stage.aria": [
+   "wage_g4"
+  ],
+  "g1.title": [
+   "wage_g4"
+  ],
+  "g1.ui.commit_yes": [
+   "var:short=oracle:game_paths.csv borrowed",
+   "g:loan"
+  ],
+  "g1.ui.if": [
+   "var:readout=bal.* of the previewed Snap"
+  ],
+  "g1.ui.if_loan": [
+   "var:readout=bal.borrowed"
+  ],
+  "g1.ui.if_noloan": [
+   "var:readout=bal.short"
+  ],
+  "g1.ui.if_none": [
+   "var:readout=bal.* of the previewed Snap"
+  ],
+  "g1.ui.pay": [
+   "var:cost=option cost, g: keys"
+  ],
+  "g2.caption.F1": [
+   "wage_g4",
+   "wage_old",
+   "factory300_min",
+   "raise_cost_range",
+   "raise_cost_tk",
+   "bgmea_10c",
+   "N09"
+  ],
+  "g2.caption.F2": [
+   "bgmea_10c",
+   "fob_ask_tk",
+   "sr_no_price_rise",
+   "buyer_cut_3c",
+   "fob_tee"
+  ],
+  "g2.caption.F3": [
+   "demand_opening",
+   "glwc_sat",
+   "glwc_sat_step_factory",
+   "glwc_sat_step_tk",
+   "wage_g4",
+   "N15",
+   "N11"
+  ],
+  "g2.caption.N12": [
+   "N12",
+   "raise_pct_fob_g4",
+   "wage_old"
+  ],
+  "g2.caption.N13": [
+   "N13",
+   "glwc_pct_fob_cum",
+   "wage_old"
+  ],
+  "g2.caption.margins": [
+   "margin_ceo",
+   "margin_2024"
+  ],
+  "g2.caption.shares": [
+   "share_materials",
+   "share_bgmea",
+   "buyer_cut_3c"
+  ],
+  "hero.dek": [
+   "wage_g4"
+  ],
+  "hero.h1": [
+   "wage_g4"
+  ],
+  "method.composites": [
+   "factory300_min"
+  ],
+  "method.cpd": [
+   "cpd_pl_family",
+   "cpd_dl_family",
+   "cpd_range_high",
+   "cpd_earners",
+   "cov_pl_1",
+   "cov_pl_2",
+   "gap_dl_2"
+  ],
+  "method.diet": [
+   "fao_family",
+   "fao_pp_day"
+  ],
+  "method.floor": [
+   "N06b",
+   "game_floor_wfp",
+   "wfp_family",
+   "wage_g4",
+   "game_e4_left"
+  ],
+  "method.food": [
+   "wfp_pp",
+   "wfp_family",
+   "g:food_l2",
+   "game_kcal_share"
+  ],
+  "method.game1": [
+   "game.price_policy",
+   "g:rent",
+   "g:transport",
+   "g:winter"
+  ],
+  "method.game2": [
+   "fob_tee",
+   "owner_ladder_M2lo_12500",
+   "owner_ladder_M2lo_17000",
+   "owner_ladder_M2lo_25166",
+   "share_bgmea",
+   "margin_2024",
+   "share_materials",
+   "wage_g4",
+   "glwc_sat",
+   "bgmea_10c",
+   "fob_ask_tk",
+   "buyer_cut_3c",
+   "fob_cut_tk"
+  ],
+  "method.glwc": [
+   "glwc_sat",
+   "glwc_dhaka"
+  ],
+  "method.landed": [
+   "duty_general",
+   "duty_301",
+   "fees_pct",
+   "landed_mult",
+   "glwc_sat_shelf_markup",
+   "shelf_markup",
+   "shelf_example",
+   "meta.exchange_rate"
+  ],
+  "method.loan": [
+   "g:loan"
+  ],
+  "method.sectors": [
+   "sector_S004",
+   "sector_S026",
+   "sector_tea_month"
+  ],
+  "method.shirt": [
+   "fob_tee",
+   "paid_minutes",
+   "share_bgmea"
+  ],
+  "method.stitch": [
+   "sr_wagecost",
+   "margin_2022",
+   "margin_2024",
+   "sr_no_price_rise",
+   "margin_ceo"
+  ],
+  "method.wage": [
+   "wage_g4",
+   "board_vote",
+   "wage_g3",
+   "wage_g1"
+  ],
+  "rc.borrowed": [
+   "g:loan"
+  ],
+  "rc.fixed": [
+   "g:rent",
+   "g:lpg",
+   "g:power",
+   "g:water",
+   "g:soap"
+  ],
+  "rc.owed": [
+   "var:owed=oracle:game_paths.csv owed",
+   "g:loan"
+  ],
+  "rc.phone": [
+   "g:phone"
+  ],
+  "rc.wage": [
+   "wage_g4"
+  ],
+  "rc.winter": [
+   "g:winter"
+  ],
+  "seo.description": [
+   "wage_g4"
+  ],
+  "seo.jsonld": [
+   "wage_g4"
+  ],
+  "seo.og_description": [
+   "wage_g4"
+  ],
+  "seo.og_image_alt": [
+   "wage_g4"
+  ],
+  "seo.og_title": [
+   "wage_g4"
+  ],
+  "seo.title": [
+   "wage_g4"
+  ],
+  "src.fish.game": [
+   "g:fish"
+  ],
+  "src.item.fish": [
+   "g:fish"
+  ],
+  "src.item.food_l1": [
+   "g:food_l1"
+  ],
+  "src.item.food_l1_other": [
+   "g:food_l1_other"
+  ],
+  "src.item.food_l2": [
+   "g:food_l2"
+  ],
+  "src.item.insulin": [
+   "g:insulin"
+  ],
+  "src.item.loan": [
+   "g:loan"
+  ],
+  "src.item.lpg": [
+   "g:lpg"
+  ],
+  "src.item.meds": [
+   "g:meds"
+  ],
+  "src.item.phone": [
+   "g:phone"
+  ],
+  "src.item.phone_low": [
+   "g:phone_low"
+  ],
+  "src.item.power": [
+   "g:power"
+  ],
+  "src.item.rent": [
+   "g:rent"
+  ],
+  "src.item.school": [
+   "g:school"
+  ],
+  "src.item.soap": [
+   "g:soap"
+  ],
+  "src.item.tests": [
+   "g:tests"
+  ],
+  "src.item.water": [
+   "g:water"
+  ],
+  "src.item.winter": [
+   "g:winter"
+  ],
+  "src.item.winter_some": [
+   "g:winter_some"
+  ],
+  "src.loan.game": [
+   "g:loan"
+  ],
+  "src.loan.range": [
+   "g:loan"
+  ],
+  "story.P1": [
+   "wage_g4"
+  ],
+  "story.P10": [
+   "wfp_family",
+   "wfp_pp",
+   "wfp_cov",
+   "fao_family",
+   "glwc_sat"
+  ],
+  "story.P11": [
+   "glwc_dhaka"
+  ],
+  "story.P13": [
+   "wage_g4",
+   "rmg_rank",
+   "sectors_above_old",
+   "sector_S001",
+   "sector_S002"
+  ],
+  "story.P15": [
+   "wage_1985",
+   "wage_old",
+   "sr_realwage"
+  ],
+  "story.P18": [
+   "sr_wagecost",
+   "margin_2022",
+   "margin_2024",
+   "sr_no_price_rise"
+  ],
+  "story.P20": [
+   "factory300_min",
+   "wage_g4"
+  ],
+  "story.P23": [
+   "sew_old",
+   "sew_bd",
+   "sew_raise_g4",
+   "wage_old",
+   "wage_g4",
+   "fob_tee"
+  ],
+  "story.P24": [
+   "share_reuters",
+   "demand_opening"
+  ],
+  "story.P27": [
+   "wage_g4",
+   "glwc_sat",
+   "glwc_sat_shelf"
+  ],
+  "story.P28": [
+   "shelf_example",
+   "glwc_sat_shelf",
+   "glwc_sat_shelf_markup"
+  ],
+  "story.P5": [
+   "wage_g4",
+   "wage_old"
+  ],
+  "story.P6": [
+   "cpd_pl_family",
+   "cov_pl_1"
+  ],
+  "story.P8": [
+   "cpd_range_high",
+   "cov_pl_2",
+   "gap_dl_2",
+   "cpd_dl_family",
+   "wage_2earn"
+  ],
+  "ww.father_all": [
+   "g:insulin",
+   "g:meds",
+   "g:tests"
+  ],
+  "ww.fish": [
+   "g:fish"
+  ],
+  "ww.food": [
+   "g:food_l2"
+  ],
+  "ww.meds_tests": [
+   "g:meds",
+   "g:tests"
+  ],
+  "ww.own_sweater": [
+   "g:winter_some"
+  ],
+  "ww.phone": [
+   "g:phone"
+  ],
+  "ww.reserve": [
+   "g:reserve"
+  ],
+  "ww.school": [
+   "g:school"
+  ],
+  "ww.winter": [
+   "g:winter"
+  ],
+  "g1.handoff.in": [
+   "wage_g4"
+  ],
+  "g1.handoff.out": [
+   "wage_g4"
+  ],
+  "g2.handoff.in": [
+   "factory300_min"
+  ],
+  "g2.s1.line": [
+   "wage_g4",
+   "wage_old"
+  ],
+  "g2.s2.line": [
+   "bgmea_10c"
+  ],
+  "g2.opt.go.sub": [
+   "var:c=owner_ladder_M2lo_17000 - owner_ladder_M2lo_12500"
+  ],
+  "g2.opt.yes": [
+   "fob_ask_tk",
+   "bgmea_10c"
+  ],
+  "g2.opt.no": [
+   "fob_tee"
+  ],
+  "g2.opt.no.sub": [
+   "sr_no_price_rise"
+  ],
+  "g2.opt.cut": [
+   "fob_cut_tk",
+   "buyer_cut_3c"
+  ],
+  "g2.opt.cut.sub": [
+   "buyer_cut_3c"
+  ],
+  "g2.opt.w12500": [
+   "wage_old"
+  ],
+  "g2.opt.w17000": [
+   "wage_g4"
+  ],
+  "g2.opt.w25166": [
+   "glwc_sat"
+  ],
+  "g2.eff.keeps": [
+   "var:c=kept"
+  ],
+  "g2.eff.loses": [
+   "var:c=kept"
+  ],
+  "g2.panel.tk": [
+   "var:tk=kept x meta.exchange_rate"
+  ],
+  "g2.panel.tk.loss": [
+   "var:tk=kept x meta.exchange_rate"
+  ],
+  "g2.month.before": [
+   "factory300_min"
+  ],
+  "g2.month.w12500": [
+   "var:tk=raise_g4"
+  ],
+  "g2.month.w17000": [
+   "var:lakh=factory300_min"
+  ],
+  "g2.month.w25166": [
+   "var:lakh=workers x (glwc_sat - wage_old)"
+  ],
+  "g2.end.workers.body.yes": [
+   "bgmea_10c",
+   "factory300_min",
+   "var:kept",
+   "var:raise=raise_g4"
+  ],
+  "g2.end.workers.body.no": [
+   "factory300_min",
+   "var:kept",
+   "var:raise=raise_g4"
+  ],
+  "g2.end.workers.body.cut": [
+   "factory300_min",
+   "var:kept",
+   "var:raise=raise_g4"
+  ],
+  "g2.end.shared.body": [
+   "bgmea_10c",
+   "wage_g4",
+   "glwc_sat",
+   "var:raise",
+   "var:before",
+   "var:kept",
+   "var:short=glwc_sat - wage_g4"
+  ],
+  "g2.end.kabir.body": [
+   "factory300_min",
+   "wage_g4",
+   "glwc_sat",
+   "var:before",
+   "var:kept",
+   "var:short=glwc_sat - wage_g4"
+  ],
+  "g2.end.twice.body": [
+   "buyer_cut_3c",
+   "wage_g4",
+   "glwc_sat",
+   "var:before",
+   "var:kept",
+   "var:short=glwc_sat - wage_g4"
+  ],
+  "g2.end.living.body": [
+   "bgmea_10c",
+   "glwc_sat",
+   "var:kept",
+   "var:lakh",
+   "var:even=other + owner_ladder_M2lo_25166"
+  ],
+  "g2.end.sens": [
+   "margin_2024",
+   "margin_ceo",
+   "wage_g4",
+   "fob_tee",
+   "var:before",
+   "var:range=margin_ceo x fob_tee - raise"
+  ],
+  "g2.paid.buyer.more": [
+   "var:c"
+  ],
+  "g2.paid.buyer.back": [
+   "var:c"
+  ],
+  "g2.paid.kabir.gave": [
+   "var:c"
+  ],
+  "g2.paid.kabir.gained": [
+   "var:c"
+  ],
+  "g2.paid.workers.lost": [
+   "var:tk=raise_g4"
+  ],
+  "g2.paid.workers.got": [
+   "var:tk=wage"
+  ],
+  "g2.sr.keeps": [
+   "fob_tee",
+   "var:price",
+   "var:wages",
+   "var:kept",
+   "var:tk"
+  ],
+  "g2.sr.loses": [
+   "fob_tee",
+   "var:price",
+   "var:wages",
+   "var:kept",
+   "var:tk"
+  ]
+ },
+ "g2.s1.line": "January: the new minimum wage is Tk 17,000, up from Tk 12,500.",
+ "g2.s1.q": "Kabir must pay it. Watch what it does to every shirt.",
+ "g2.s2.line": "Kabir asks his US buyer for 10¢ more a shirt, the industry's own estimate.",
+ "g2.s2.q": "What does the buyer say?",
+ "g2.s3.line": "Payday on the floor.",
+ "g2.s3.q": "What does Kabir pay each worker?",
+ "g2.s4.line": "Night at the gate. Who paid for the raise?",
+ "g2.who.s1": "The law",
+ "g2.who.s2": "The buyer decides",
+ "g2.who.s3": "Kabir decides",
+ "g2.opt.go": "Pay the new minimum",
+ "g2.opt.go.sub": "Wages rise {c} a shirt",
+ "g2.opt.yes": "Yes: $3.60",
+ "g2.opt.yes.sub": "If the buyer agreed to the full ask (illustrative)",
+ "g2.opt.no": "No: it stays $3.50",
+ "g2.opt.no.sub": "What two in three surveyed factories heard",
+ "g2.opt.cut": "Cut: $3.47",
+ "g2.opt.cut.sub": "One US buyer asked a factory for 3¢ less",
+ "g2.opt.w12500": "Tk 12,500: the old wage",
+ "g2.opt.w12500.sub": "Against the law",
+ "g2.opt.w17000": "Tk 17,000: the new minimum",
+ "g2.opt.w17000.sub": "What the law asks",
+ "g2.opt.w25166": "Tk 25,166: a living wage",
+ "g2.opt.w25166.sub": "Enough for a decent life",
+ "g2.eff.keeps": "Kabir keeps {c}",
+ "g2.eff.loses": "Kabir loses {c}",
+ "g2.panel.aria": "One shirt, in US cents",
+ "g2.panel.head.keeps": "On every shirt, Kabir keeps",
+ "g2.panel.head.loses": "On every shirt, Kabir loses",
+ "g2.panel.tk": "(~{tk} a shirt)",
+ "g2.panel.tk.loss": "(~{tk} lost a shirt)",
+ "g2.panel.price": "The buyer pays",
+ "g2.panel.other": "Materials and running costs",
+ "g2.panel.wages": "Workers' wages",
+ "g2.panel.keeps": "Kabir keeps",
+ "g2.panel.loses": "Kabir loses",
+ "g2.month.before": "Before the raise: 300 workers, basic T-shirts for a US buyer.",
+ "g2.month.w12500": "Wage bill unchanged. Each worker goes without {tk} a month.",
+ "g2.month.w17000": "Wage bill: at least Tk {lakh} lakh more a month.",
+ "g2.month.w25166": "Wage bill: about Tk {lakh} lakh more a month.",
+ "g2.end.workers.title": "The workers paid.",
+ "g2.end.workers.body.yes": "Kabir keeps {kept} a shirt, more than before: the buyer's extra 10¢ went to him, not to them. Each of his 300 workers goes without {raise} a month that the law says is theirs.",
+ "g2.end.workers.body.no": "Kabir keeps {kept} a shirt, as before. Each of his 300 workers goes without {raise} a month that the law says is theirs.",
+ "g2.end.workers.body.cut": "Kabir keeps {kept} a shirt, even after the buyer's cut. Each of his 300 workers goes without {raise} a month that the law says is theirs.",
+ "g2.end.shared.title": "The buyer and Kabir shared it.",
+ "g2.end.shared.body": "The buyer paid 10¢ of the {raise} raise. Kabir's share fell from {before} to {kept} a shirt. Workers got Tk 17,000, still {short} short of a living wage.",
+ "g2.end.kabir.title": "Kabir paid for it.",
+ "g2.end.kabir.body": "The buyer gave nothing more. Kabir's share fell from {before} to {kept} a shirt: at least Tk 13.5 lakh more in wages a month. Workers got Tk 17,000, still {short} short of a living wage.",
+ "g2.end.twice.title": "Kabir paid twice.",
+ "g2.end.twice.body": "He paid the raise, and the buyer took 3¢ back. Kabir's share fell from {before} to {kept} a shirt. Workers got Tk 17,000, still {short} short of a living wage.",
+ "g2.end.living.title": "A living wage, at a loss.",
+ "g2.end.living.body": "Kabir loses {kept} on every shirt, about Tk {lakh} lakh more in wages a month. He would need about {even} a shirt just to break even, more than the 10¢ the industry asked for. A living wage needs the buyer to pay.",
+ "g2.end.sens": "Kabir is a composite. His {before} a shirt before the raise assumes the 7.34% margin reported for 2024. Some owners say they keep only 2-3%: at that margin, Tk 17,000 at $3.50 is already a loss of {range} a shirt.",
+ "g2.paid.head": "Who paid for the higher wage? (per shirt)",
+ "g2.party.buyer": "Buyer",
+ "g2.party.kabir": "Kabir",
+ "g2.party.workers": "Workers",
+ "g2.paid.buyer.more": "paid {c} more",
+ "g2.paid.buyer.back": "took {c} back",
+ "g2.paid.buyer.none": "paid nothing more",
+ "g2.paid.kabir.gave": "gave up {c}",
+ "g2.paid.kabir.gained": "gained {c}",
+ "g2.paid.kabir.none": "no change",
+ "g2.paid.workers.lost": "went without {tk} a month",
+ "g2.paid.workers.got": "got {tk} a month",
+ "g2.whatif.aria": "Change the buyer's answer or the wage",
+ "g2.whatif.buyer": "What if the buyer said…",
+ "g2.whatif.wage": "What if Kabir paid…",
+ "g2.sr.keeps": "The buyer pays {price} a shirt. Wages take {wages}. Kabir keeps {kept}, about {tk} a shirt.",
+ "g2.sr.loses": "The buyer pays {price} a shirt. Wages take {wages}. Kabir loses {kept}, about {tk} a shirt."
+}

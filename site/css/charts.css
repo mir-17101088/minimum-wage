@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Chart chrome. Marks are drawn by js/charts.js; all text is styled here.
+   ========================================================================== */
+.chart { max-width: var(--wide); margin-inline: auto; }
+.chart--measure { max-width: var(--measure); }
+.chart__head { margin: 0 0 1.1rem; max-width: 40rem; font: inherit; color: inherit; }
+.chart__title { font: 600 clamp(1.125rem, 1.05rem + .35vw, 1.3125rem)/1.3 var(--sans); color: var(--text); margin: 0; text-wrap: balance; }
+.chart__sub { font: 400 var(--fs-small)/1.45 var(--sans); color: var(--text-2); margin: .3rem 0 0; }
+.chart__plot { position: relative; width: 100%; }
+.chart__plot svg { width: 100%; height: auto; overflow: visible; }
+.js .chart__plot:not([data-built]) { min-height: var(--chart-h, 16rem); }   /* room held until the lazy build, so it does not shift the page */
+.chart__note { font: 400 var(--fs-caption)/1.5 var(--sans); color: var(--text-3); margin: .9rem 0 0; max-width: 46rem; }
+.chart__data, .chart-src { margin-top: .6rem; font: 400 var(--fs-caption)/1.4 var(--sans); color: var(--text-2); }
+/* The table is the no-JS and crawler copy of the data. With JS the chart replaces it and no "View the data" toggle
+   shows (Mir removed it from both recent stories); a figure opts back in with .chart--data. */
+.js .chart__data { display: none; }
+.js .chart--data .chart__data { display: block; }
+.chart__data summary { cursor: pointer; display: inline-flex; min-height: 32px; align-items: center; color: var(--text-3); }
+.chart__data table, .chart-src { border-collapse: collapse; margin-top: .5rem; font-variant-numeric: tabular-nums; }
+.chart__data th, .chart__data td, .chart-src th, .chart-src td { text-align: left; padding: .3rem 1.2rem .3rem 0; border-bottom: 1px solid var(--rule); }
+.chart__data td + td, .chart__data th + th, .chart-src td + td, .chart-src th + th { text-align: right; }
+
+/* Caveat chip: a scope that differs from the claim being tested (4 words or fewer, "Dhaka only").
+   Set under a chart title or a value. Outline only, no fill. */
+.caveat {
+  display: inline-block; margin: .45rem 0 0; padding: .15rem .55rem;
+  font: 500 var(--fs-caption)/1.3 var(--sans); color: var(--text-2);
+  border: 1px solid var(--rule); border-radius: var(--radius-ctl); background: none;
+}
+
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font: 400 var(--fs-caption)/1.3 var(--sans); color: var(--text-2); margin: 0 0 .9rem; padding: 0; list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: .45rem; }
+.legend i { width: 12px; height: 12px; display: inline-block; background: var(--m, var(--c)); transition: background-color var(--dur-state) var(--ease-out); }
+.legend i.is-line { height: 2px; width: 16px; }
+.legend i.is-ghost { background: transparent; box-shadow: inset 0 0 0 1.5px var(--m, var(--c)); border-radius: 50%; }
+.legend i.is-dot { border-radius: 50%; }
+
+/* SVG text roles */
+.c-tick, .c-label, .c-value, .c-note, .c-series { font-family: var(--sans); fill: var(--text-2); }
+.c-tick { font-size: 12px; fill: var(--t, var(--text-3)); font-variant-numeric: tabular-nums; }
+.c-label { font-size: 13px; fill: var(--t, var(--text)); }
+.c-label.is-rest { fill: var(--t, var(--text-2)); }
+.c-value { font-size: 13px; font-weight: 600; fill: var(--t, var(--text)); font-variant-numeric: tabular-nums; }
+.c-value.is-rest { font-weight: 400; fill: var(--t, var(--text-2)); }
+.c-series { font-size: 13px; font-weight: 600; fill: var(--t, var(--text)); }
+.c-series.is-rest { font-weight: 400; fill: var(--t, var(--text-2)); }
+.c-note { font-size: 12.5px; fill: var(--text-2); }
+.c-grid { stroke: var(--grid); stroke-width: 1; shape-rendering: crispEdges; }
+.c-base { stroke: var(--axis); stroke-width: 1; shape-rendering: crispEdges; }
+.c-leader { stroke: var(--text-3); stroke-width: 1; fill: none; }
+.c-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.c-line.is-focus { stroke-width: 2.75; }
+.c-link { stroke: var(--s-rest); stroke-width: 2; }
+
+/* Marks: charts.js puts the base colour in --c; a data-state (components.css) sets --m and wins.
+   focus = accent, seen = ink, rest = grey fill. Labels follow (--t) and stay fully legible. */
+.chart__plot .c-bar, .chart__plot .c-dot, .chart__plot .c-area { fill: var(--m, var(--c, var(--s1))); }
+.chart__plot .c-line { stroke: var(--m, var(--c, var(--s1))); }
+.chart__plot [data-state="focus"] .c-label, .chart__plot [data-state="focus"] .c-series { font-weight: 600; }
+.chart__plot [data-state="rest"] .c-value, .chart__plot [data-state="rest"] .c-series { font-weight: 400; }
+.chart__plot [data-state="focus"] .c-line { stroke-width: 2.75; }
+.chart__plot .c-label, .chart__plot .c-tick { transition: fill var(--dur-state) var(--ease-out); }
+
+/* Draw-on-enter (charts.js adds .is-drawn when the chart scrolls in) */
+.js .chart__plot .c-bar { transform-box: fill-box; transition: transform var(--dur-scene) var(--ease-out), fill var(--dur-state) var(--ease-out); transition-delay: calc(var(--i, 0) * 28ms), 0s; }
+.js .chart__plot .c-bar.is-h { transform-origin: 0 50%; transform: scaleX(0); }
+.js .chart__plot .c-bar.is-v { transform-origin: 50% 100%; transform: scaleY(0); }
+.js .chart__plot.is-drawn .c-bar { transform: none; }
+.js .chart__plot .c-line { stroke-dasharray: var(--len, 0) var(--len, 0); stroke-dashoffset: var(--len, 0); transition: stroke-dashoffset 1.1s var(--ease-in-out), stroke var(--dur-state) var(--ease-out), stroke-width var(--dur-state) var(--ease-out); }
+.js .chart__plot.is-drawn .c-line { stroke-dashoffset: 0; }
+.js .chart__plot .c-fade { opacity: 0; transition: opacity var(--dur) var(--ease-out) .45s, fill var(--dur-state) var(--ease-out) 0s; }
+.js .chart__plot.is-drawn .c-fade { opacity: 1; }
+.chart__plot .c-ann { transition: opacity var(--dur) var(--ease-out); }           /* per-step annotation: charts.js sets data-on */
+.chart__plot .c-ann[data-on="0"] { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js .chart__plot .c-bar, .js .chart__plot .c-fade { transform: none; opacity: 1; transition: none; }
+  .js .chart__plot .c-line { stroke-dasharray: none; transition: none; }
+  .chart__plot .c-label, .chart__plot .c-tick, .chart__plot .c-ann { transition: none; }
+}

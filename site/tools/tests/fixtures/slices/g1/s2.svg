@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+<defs><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ead0"/><stop offset="1" stop-color="#e9d79a"/></linearGradient></defs>
+<g id="sky"><rect x="-200" y="-100" width="1840" height="1000" fill="url(#mist)"/>
+<g fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"><path d="M80 120 Q400 90 720 120 T1360 120"/></g>
+<g fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"><path d="M170 230 Q440 200 720 230 T1300 230"/></g>
+<g fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"><path d="M260 340 Q480 310 720 340 T1240 340"/></g>
+<g id="sun-anchor"><circle cx="330" cy="360" r="46" fill="#f2c14e" stroke="#3a3a3a" stroke-width="2"/></g></g>
+<g id="far" fill="none" stroke="#7a7f8a" stroke-width="2"><path d="M-300 560 L-100 470 L120 540 L330 440 L560 540 L790 460 L1040 550 L1260 450 L1500 540 L1740 480" transform="translate(0,6)"/></g>
+<g id="street"><rect x="-300" y="640" width="2040" height="260" fill="#ece6d8" stroke="#3a3a3a" stroke-width="2"/><rect x="530" y="420" width="380" height="220" fill="#d8cdb6" stroke="#3a3a3a" stroke-width="3"/><path d="M530 420 L720 330 L910 420" fill="none" stroke="#3a3a3a" stroke-width="4"/></g>
+<g id="near" fill="none" stroke="#3a3a3a" stroke-width="4"><path d="M-250 900 L-250 696"/><path d="M-10 900 L-10 662"/><path d="M230 900 L230 668"/><path d="M470 900 L470 673"/><path d="M710 900 L710 679"/><path d="M950 900 L950 685"/><path d="M1190 900 L1190 690"/><path d="M1430 900 L1430 696"/><path d="M1670 900 L1670 662"/></g>
+<g id="figure" transform="translate(0,0)"><circle cx="720" cy="520" r="22" fill="#fff" stroke="#3a3a3a" stroke-width="3"/><path d="M720 542 L720 620 M720 570 L690 600 M720 570 L750 600 M720 620 L700 690 M720 620 L740 690" fill="none" stroke="#3a3a3a" stroke-width="4" stroke-linecap="round"/></g>
+<g id="notes-hand"><rect x="540" y="330" width="44" height="44" fill="none" stroke="#3a3a3a" stroke-width="2"/></g>
+<g id="bag-empty"><rect x="600" y="330" width="44" height="44" fill="none" stroke="#3a3a3a" stroke-width="2"/><g data-draw="1" fill="none" stroke="#a5651a" stroke-width="3" stroke-linecap="round"><path d="M604 342 L640 344"/><path d="M604 354 L640 356"/><path d="M604 366 Q622 360 640 368"/></g></g>
+<g id="tag-food-enough"><rect x="660" y="330" width="44" height="44" fill="none" stroke="#3a3a3a" stroke-width="2"/></g>
+<g id="tag-food-cut"><rect x="720" y="330" width="44" height="44" fill="none" stroke="#3a3a3a" stroke-width="2"/></g>
+<g id="bag-groceries"><rect x="780" y="330" width="44" height="44" fill="none" stroke="#3a3a3a" stroke-width="2"/><g data-draw="1" fill="none" stroke="#a5651a" stroke-width="3" stroke-linecap="round"><path d="M784 342 L820 344"/><path d="M784 354 L820 356"/><path d="M784 366 Q802 360 820 368"/></g></g>
+</svg>

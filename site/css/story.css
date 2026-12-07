@@ -1,0 +1,351 @@
+/* Mir, 7 Dec 2026: Georgia everywhere (overrides the kit's font tokens; the kit's web fonts are no longer preloaded or used). */
+:root, :root[data-type] { --serif: Georgia, "Times New Roman", serif; --sans: Georgia, "Times New Roman", serif; --mono: Georgia, "Times New Roman", serif; --display: Georgia, "Times New Roman", serif; }
+/* Story-specific CSS (Slice 1: the static page). The kit CSS stays untouched; the one gold comes from gold.gen.css.
+   Games and charts are mounted by later slices into the empty mounts below. */
+
+/* Empty mounts take no room until a slice fills them. */
+.game__stage:empty, figure[data-chart]:empty { display: none; }
+
+/* Game summaries: the no-JS default path. Slice 4 hides them once the game is live (.game.is-live). */
+.game__summary { font-family: var(--sans); font-size: var(--fs-ui); color: var(--text-2); background: var(--paper-2); padding: 1.1rem 1.1rem 1.25rem; border-radius: var(--radius); margin-top: 1.5rem; max-width: var(--measure); }
+.game__summary > :first-child { margin-top: 0; }
+.game__summary p { margin: .85rem 0 0; }
+.game__summary ol, .game__summary ul { margin: .75rem 0 0; padding-left: 1.2rem; }
+.game__summary li + li { margin-top: .4rem; }
+.game__summary h3 { font: 600 var(--fs-ui)/1.3 var(--sans); color: var(--text); margin: 1.25rem 0 0; }
+.game__summary strong { color: var(--text); font-weight: 600; }
+/* the no-JS picture (a <noscript> <img> of the first slice) */
+.game__nojs-art { display: block; width: 100%; height: auto; margin-top: 1.5rem; border-radius: var(--radius); background: var(--paper-2); }
+.game .chapter-head .standfirst { max-width: var(--measure); }
+
+
+/* Chart run and the factory beats: plain stacked prose for now; steps.js (Slice 2) drives them. */
+.chart-run .chart-cards > p, .beat + .beat { margin-top: 1.2em; }
+.caption { font: 400 var(--fs-caption)/1.45 var(--sans); color: var(--text-2); }
+
+/* An editorial slot that still has to be filled before publishing. check.py lists and counts them. */
+.slot { outline: 1px dashed var(--text-3); outline-offset: 2px; padding: 0 .15em; }
+
+/* #close: the reader's month as notes. One note = Tk 1,000; dashed = the money that is not there. */
+.close__snapshot { margin-top: 2.25rem; max-width: var(--measure); margin-inline: auto; font-family: var(--sans); }
+.close__caption { font: 600 var(--fs-ui)/1.35 var(--sans); color: var(--text); margin: 0 0 .85rem; }
+/* r10-10: ten notes a row (one row = Tk 10,000), so the count reads and no row is orphaned; the key rows carry swatches */
+.close__notes { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; max-width: 24rem; }
+.note { display: block; width: auto; height: .82rem; background: var(--gold); border-radius: 2px; }
+.note--ghost { background: transparent; border: 1.5px dashed var(--text-3); box-sizing: border-box; }
+.note--left { background: transparent; border: 1.5px solid var(--text-3); box-sizing: border-box; }
+.note--part { width: calc(100% * var(--f, 1)); }
+.close__key { margin: 1rem 0 0; display: grid; gap: .5rem; font-size: var(--fs-ui); }
+.close__key div { display: flex; flex-wrap: wrap; gap: .1rem .75rem; align-items: baseline; }
+.close__key dt { color: var(--text-2); }
+.close__key dt::before { content: ""; display: inline-block; width: 12px; height: 6px; margin-right: .45rem; vertical-align: 1px; box-sizing: border-box; }
+.close__key .k-spent dt::before { background: var(--gold); }
+.close__key .k-short dt::before { border: 1.5px dashed var(--text-3); }
+.close__key .k-left dt::before { border: 1.5px solid var(--text-3); }
+.close__key div:not([class]) dt::before { display: none; }
+.close__key dd { margin: 0; font-weight: 600; color: var(--text); }
+
+.method p { margin: .85rem 0 0; }
+.method h3 { font: 600 var(--fs-ui)/1.3 var(--sans); color: var(--text); margin: 1.5rem 0 0; }
+.method__list { margin: .85rem 0 0; padding-left: 1.2rem; }
+.method__list li + li { margin-top: .4rem; }
+
+.sources { margin: 0; }
+/* r10-7: the two disclosures match: one font, one 44 px row, a plus (minus when open) at the right, no browser triangle */
+.sources summary, .method summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; box-sizing: border-box; padding-block: .6rem; font: 600 var(--fs-ui)/1.3 var(--sans); }
+.sources summary::-webkit-details-marker, .method summary::-webkit-details-marker { display: none; }
+/* R12-10: the back-to-top button (right edge, 44 px) never covers the + / minus: the glyph sits left of it on phones */
+@media (max-width: 640px) { .sources summary, .method summary { padding-right: 44px; } }
+.sources summary::after { content: "+"; font-weight: 400; font-size: 1.3em; line-height: .9; }
+.sources[open] summary::after { content: "\2212"; }
+.band--recessed + .band--recessed { padding-top: 0; }
+.band--recessed + .band--recessed .method { border-top: 0; }
+.sources__wrap { margin-top: .85rem; overflow-x: auto; }
+.sources__t { width: 100%; border-collapse: collapse; font-size: var(--fs-ui); }
+.sources__t th, .sources__t td { text-align: left; vertical-align: top; padding: .5rem .6rem .5rem 0; border-bottom: 1px solid var(--rule, rgba(0,0,0,.12)); }
+.sources__t thead th { color: var(--text-2); font-weight: 600; }
+.sources__t tbody th { font-weight: 400; }
+.src-date { color: var(--text-2); white-space: nowrap; }
+@media (max-width: 560px) {
+  .sources__t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .sources__t, .sources__t tbody, .sources__t tr, .sources__t th, .sources__t td { display: block; }
+  .sources__t tr { padding: .6rem 0; border-bottom: 1px solid var(--rule, rgba(0,0,0,.12)); }
+  .sources__t th, .sources__t td { border: 0; padding: .1rem 0; }
+  .sources__t td::before { content: attr(data-label) ": "; color: var(--text-2); }
+}
+
+/* ===== Charts 1-4 (Slice 2): HTML/CSS plots drawn by js/view/charts.js; the data tables are the no-JS view ===== */
+figure[data-chart] { margin: 0; }
+#chart-12 { --chart-h: 20rem; } #chart-3 { --chart-h: 22rem; } #chart-4 { --chart-h: 26rem; }
+.js .chart-data { display: none; }
+.js .chart--failed .chart-data { display: block; }
+.chart-data { margin-top: .6rem; }
+.chart-src { width: 100%; }
+.chart-src + .chart-src { margin-top: 1.4rem; }
+.chart-src caption { caption-side: top; text-align: left; font-weight: 600; color: var(--text); padding-bottom: .35rem; }
+.chart-src thead th { color: var(--text-2); font-weight: 600; }
+.chart-src tbody th { font-weight: 400; text-align: left; }
+@media (max-width: 560px) {
+  .chart-src thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .chart-src, .chart-src caption, .chart-src tbody, .chart-src tr, .chart-src th, .chart-src td { display: block; }
+  .chart-src tr { padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+  .chart-src th, .chart-src td, .chart-src td + td { border: 0; padding: .1rem 0; text-align: left; }
+  .chart-src td:empty { display: none; }
+  .chart-src td::before { content: attr(data-label) ": "; color: var(--text-2); }
+}
+.chart-solo .chart__plot { max-width: 44rem; margin-inline: auto; }
+.chart-solo .chart__head, .chart-solo .chart__note { max-width: 44rem; margin-inline: auto; }
+.chart-solo > .chart__note:first-of-type { margin-top: .9rem; }
+.chart-solo .chart__note + .chart__note { margin-top: .4rem; }
+
+/* The held ladder (Mir, 7 Dec): the chart is pinned and fills the screen; each paragraph is a text box that rises from the bottom of the screen, passes over
+   (phones) or beside (960px up, the left column) the chart, leaves off the top, and the next box follows. Each box lights its step as it enters (steps.js). */
+.js .chart-run { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.js .chart-run > figure { grid-column: 1; grid-row: 1; position: sticky; top: var(--mast); z-index: 1; box-sizing: border-box;
+  height: calc(100vh - var(--mast)); height: calc(var(--vh, 1vh) * 100 - var(--mast)); display: flex; flex-direction: column; justify-content: center; padding: .5rem 0 1rem; background: var(--paper); }
+.js .chart-run > figure .chart__head { margin-bottom: .2rem; }
+.js .chart-run > figure .chart__title { font-size: 1rem; line-height: 1.2; }
+.js .chart-run > figure .chart__sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* the basis is in the ladder's foot; kept for readers of the page text */
+/* the card layer sits over the chart but only the boxes take taps */
+.js .chart-cards { grid-column: 1; grid-row: 1; position: relative; z-index: 2; margin: 0; max-width: none; pointer-events: none; padding: 100vh 0 40vh; padding: calc(var(--vh, 1vh) * 100) 0 calc(var(--vh, 1vh) * 40); }
+.js .chart-cards p[data-ids]:not([data-step]) { margin: 0; }
+.js .chart-cards [data-step] { pointer-events: auto; display: block; box-sizing: border-box; width: calc(100% - 1.5rem); max-width: 26rem; margin: 0 auto 90vh; margin-bottom: calc(var(--vh, 1vh) * 90);
+  padding: 1rem 1.15rem; background: #fffdf8; border: 1px solid var(--rule); font-size: var(--fs-ui); line-height: 1.5; color: var(--text); }
+.js .chart-cards p:last-child [data-step]:last-child, .js .chart-cards > [data-step]:last-child { margin-bottom: 0; }
+@media (max-width: 959px) and (max-height: 559px) {
+  .js .chart-cards [data-step] { font-size: .875rem; line-height: 1.4; padding: .8rem .9rem; }
+}
+@media (min-width: 960px) {
+  .js .chart-run { grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 4rem); }
+  .js .chart-run > figure { grid-column: 2; top: 0; height: 100vh; height: calc(var(--vh, 1vh) * 100); background: transparent; padding: 0; }
+  .js .chart-run > figure .chart__title { font-size: 1.15rem; line-height: 1.25; }
+  .js .chart-run > figure .chart__sub { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; margin-top: .25rem; font-size: .8125rem; }
+  .js .chart-cards { grid-column: 1; }
+  .js .chart-cards [data-step] { width: 100%; max-width: none; font-size: var(--fs-body); padding: 1.25rem 1.4rem; }
+}
+
+.c-tip { position: absolute; left: 0; right: 0; z-index: 5; padding: .4rem .6rem; background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 6px 18px rgba(16, 24, 40, .14); font: 400 .72rem/1.35 var(--sans); color: var(--text); }
+.c-tip[hidden] { display: none; }
+
+/* ---- Chart 1+2: the ladder (session 14). One vertical scale, Tk a month. The wage is the gold marker (mercury up to Tk 17,000); each step lights one measure
+   as a tick with its label and the gap as a bracket; measures not yet lit are small grey ticks, passed ones stay as a grey label. Left column = a family of
+   four's measures, right = per worker. The markup is static (gen.py): with no JS every measure is labelled and the gap sits in its label. ---- */
+.c12lad { --lh: 34rem; --rw: 30px; --tkw: 20px; font-family: var(--sans); color: var(--text); }
+.c12lad__body { position: relative; height: var(--lh); margin: 26px 0 0; }
+.c12lad__rail { position: absolute; left: 50%; top: 0; bottom: 0; width: var(--rw); margin-left: calc(var(--rw) / -2); background: #ECE5D6; }   /* the tube: a slightly deeper tone of the paper (the games' warm paper), not a cool grey bar */
+.c12lad__merc { position: absolute; left: 0; right: 0; top: var(--y); bottom: 0; background: var(--gold-soft); border-top: 3px solid var(--gold); }
+.c12lad__merc--2 { bottom: auto; top: var(--y); height: calc(var(--y0) - var(--y)); background: var(--gold-soft); border-top: 2px dashed var(--gold); border-bottom: 1px solid var(--gold); }
+.c12lad__sc { position: absolute; left: 0; right: 0; top: var(--y); margin-top: -.45em; text-align: center; font: 400 12px/1 var(--sans); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.c12lad__sc::before { content: attr(data-v); }
+.c12lad__m { position: absolute; top: var(--y); display: flex; align-items: center; transform: translateY(-50%); }
+.c12lad__m.is-l { left: 0; right: calc(50% + var(--rw) / 2); flex-direction: row-reverse; text-align: right; }
+.c12lad__m.is-r { left: calc(50% + var(--rw) / 2); right: 0; }
+.c12lad__m[data-at] { cursor: default; }
+.c12lad__m:focus { outline: 2px solid var(--text-3); outline-offset: 1px; }
+.c12lad__tk { flex: 0 0 var(--tkw); height: 2px; background: var(--text); transition: transform var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out); }
+.c12lad__m.is-l .c12lad__tk { transform-origin: 100% 50%; }
+.c12lad__m.is-r .c12lad__tk { transform-origin: 0 50%; }
+.c12lad__m.is-wage { align-items: flex-start; transform: translateY(-1.5px); }
+.c12lad__m.is-wage .c12lad__tk { height: 3px; background: var(--gold); }
+.c12lad__m.is-wage .c12lad__ml { margin-top: -3px; }
+.c12lad__ml { margin: 0; padding: 0 6px; min-width: 0; font-size: 13px; line-height: 1.2; transition: opacity var(--dur-state) var(--ease-out); }
+.c12lad__n, .c12lad__v, .c12lad__g { display: block; }
+.c12lad__n { color: var(--text-2); }
+.c12lad__v { font-size: 14px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.c12lad__g { font-weight: 600; color: var(--text); }
+.c12lad__m.is-wage .c12lad__n { font-weight: 600; color: var(--text); }
+/* with no JS (no data-step) every label shows at once: the second wage's label sits above its tick so it clears the Dhaka label just below it */
+.c12lad:not([data-step]) .c12lad__m.is-wage2 { align-items: flex-end; transform: translateY(calc(-100% + 1.5px)); }
+.c12lad:not([data-step]) .c12lad__m.is-wage2 .c12lad__ml { margin-top: 0; margin-bottom: -3px; }
+.c12lad__br { position: absolute; top: var(--yt); height: var(--h); width: 2px; background: var(--text); pointer-events: none; transition: opacity var(--dur-state) var(--ease-out); }
+.c12lad__br::before, .c12lad__br::after { content: ""; position: absolute; width: 5px; height: 2px; background: var(--text); }
+.c12lad__br::before { top: 0; } .c12lad__br::after { bottom: 0; }
+.c12lad__br.is-l { right: calc(50% + var(--rw) / 2 + 6px); } .c12lad__br.is-l::before, .c12lad__br.is-l::after { left: 2px; }
+.c12lad__br.is-r { left: calc(50% + var(--rw) / 2 + 6px); } .c12lad__br.is-r::before, .c12lad__br.is-r::after { right: 2px; }
+.c12lad:not([data-step]) .c12lad__br { display: none; }                 /* the static ladder carries the gap in each label instead */
+.c12lad__foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(var(--rw) + 12px); margin-top: .35rem; font: 600 13px/1.25 var(--sans); color: var(--text-2); }
+.c12lad__hl { text-align: right; } .c12lad__hr { text-align: left; }
+.c12lad__unit { grid-column: 1 / -1; grid-row: 2; text-align: center; font-weight: 400; color: var(--text-3); margin-top: .1rem; }
+/* steps (js/view/charts.js sets data-step on .c12lad, is-lit / is-past on each measure, is-on on the brackets and the second wage). Only the lit measure carries a
+   label; passed ones stay as a grey tick, those to come are short grey ticks. A tall gap's text sits beside the middle of its bracket. */
+.js .c12lad[data-step] .c12lad__m[data-at]:not(.is-lit) { pointer-events: none; }
+.js .c12lad[data-step] .c12lad__m[data-at]:not(.is-lit) .c12lad__ml { opacity: 0; visibility: hidden; }
+.js .c12lad[data-step] .c12lad__m[data-at]:not(.is-lit) .c12lad__tk { transform: scaleX(.4); background: var(--gray-3); }
+.js .c12lad[data-step] .c12lad__m.is-past .c12lad__tk { transform: none; }
+.js .c12lad[data-step] .c12lad__m.has-mid .c12lad__g { position: absolute; top: calc(50% + var(--lh) * var(--hm)); transform: translateY(-50%); width: max-content; max-width: calc(100% - var(--rw) - 16px); }
+.js .c12lad[data-step] .c12lad__m.has-mid.is-l .c12lad__g { left: calc(100% + var(--rw) + 14px); text-align: left; }
+.js .c12lad[data-step] .c12lad__m.has-mid.is-r .c12lad__g { right: calc(100% + var(--rw) + 14px); text-align: right; }
+.js .c12lad[data-step] .c12lad__br:not(.is-on) { opacity: 0; }
+.js .c12lad[data-step] [data-from]:not(.is-on) { opacity: 0; visibility: hidden; transition: opacity var(--dur-state) var(--ease-out), visibility 0s var(--dur-state); }
+.js .c12lad[data-step] [data-from] { transition: opacity var(--dur-state) var(--ease-out), visibility 0s; }
+/* the ladder's height: phones - what is left of 55% of the screen after the mast, the title and the foot; 960px up: beside the cards */
+.js .chart-run .c12lad { --lh: clamp(180px, calc(100vh - var(--mast) - 150px), 600px); }
+@supports (height: 1svh) { .js .chart-run .c12lad { --lh: clamp(180px, calc(100svh - var(--mast) - 150px), 600px); } }
+@media (min-width: 960px) {
+  /* the pinned figure (10vh + title + ladder + foot) must fit the screen: 88vh - 190px leaves ~45px under the foot at 1440x900 and 1280x720 */
+  .js .chart-run .c12lad { --lh: clamp(320px, calc(88vh - 190px), 680px); --rw: 46px; --tkw: 28px; }
+  @supports (height: 1svh) { .js .chart-run .c12lad { --lh: clamp(320px, calc(88svh - 190px), 680px); } }
+  .c12lad__ml { font-size: 15px; padding: 0 8px; } .c12lad__v { font-size: 16px; } .c12lad__sc { font-size: 13px; }
+  .c12lad__foot { font-size: 14px; } .c12lad__unit { font-size: 13px; }
+}
+.js .chart-run > figure .chart__plot:not([data-built]) { min-height: 0; }
+/* short phones (under 640px tall): the title steps aside (it stays as the figure's caption for the page text) so the ladder gets the height; narrow ones take a slimmer rail */
+@media (max-width: 959px) and (max-height: 639px) {
+  .js .chart-run > figure .chart__head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+  .js .chart-run .c12lad { --lh: clamp(180px, calc(100vh - var(--mast) - 100px), 600px); }
+  .c12lad__body { margin-top: 30px; }
+}
+@supports (height: 1svh) { @media (max-width: 959px) and (max-height: 639px) { .js .chart-run .c12lad { --lh: clamp(180px, calc(100svh - var(--mast) - 100px), 600px); } } }
+@media (max-width: 340px) { .c12lad { --rw: 24px; --tkw: 16px; } .c12lad__ml { padding: 0 5px; } }
+@media (prefers-reduced-motion: reduce) {
+  .c12lad__tk, .c12lad__ml, .c12lad__br, .js .c12lad[data-step] [data-from] { transition: none !important; }
+}
+
+/* ---- Chart 3 (session 14: direct labels, value labels 13px+, gold for the subject, grey for the rest, no axis row: every bar carries its value) ---- */
+.c3 { --nw: 8.6rem; --vw: 3rem; --gap: .4rem; font-family: var(--sans); font-size: 13px; color: var(--text); }
+.c3__rows { position: relative; padding-top: 1.25rem; }
+.c3__gl { position: absolute; z-index: 3; top: 0; right: calc(100% - var(--x)); margin: 0 5px 0 0; padding: 0 .15rem; white-space: nowrap; font-size: 13px; line-height: 1.2; color: var(--text-2); background: var(--paper); }
+.c3__ov { position: absolute; top: 0; bottom: 0; left: calc(var(--nw) + var(--gap)); right: calc(var(--vw) + var(--gap)); pointer-events: none; z-index: 2; }
+.chart__plot svg.c3__guide { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; height: 100%; margin-left: -1px; overflow: visible; }
+.c3__guide line { stroke: var(--text-3); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.c3__row { display: grid; grid-template-columns: var(--nw) minmax(0, 1fr) var(--vw); column-gap: var(--gap); align-items: center; min-height: 1.45rem; padding-block: 1px; }
+.c3__name { display: flex; gap: .3rem; line-height: 1.15; font-size: 13px; color: var(--text-2); }
+.c3__rk { flex: 0 0 .9rem; text-align: right; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.c3__trk { position: relative; height: .8rem; }
+.c3__bar { position: absolute; left: var(--a, 0%); top: 0; height: 100%; width: var(--w); background: var(--s-rest); transform-origin: 0 50%; }
+.c3__bar--g { background: var(--gold); }
+.c3__val { text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.is-rmg .c3__name, .is-rmg .c3__val { font-weight: 700; color: var(--text); font-size: 14px; }
+.is-rmg .c3__rk { color: var(--text); }
+.c3__chip { position: relative; z-index: 3; background: var(--paper); grid-column: 2 / 4; justify-self: start; margin: .02rem 0 .2rem; padding: .05rem .5rem; font-size: 12.5px; }
+.c3__rug { display: grid; grid-template-columns: var(--nw) minmax(0, 1fr) var(--vw); column-gap: var(--gap); margin-top: .7rem; align-items: end; }
+.c3__name--rug { color: var(--text-2); padding-bottom: .1rem; }
+.c3__strip { position: relative; height: 1.1rem; border-bottom: 1px solid var(--axis); }
+.c3__tickmark { position: absolute; bottom: 0; left: var(--x); width: 1px; height: 100%; background: var(--text-3); }
+.c3__ends { position: relative; height: 2.9rem; margin-left: calc(var(--nw) + var(--gap)); margin-right: calc(var(--vw) + var(--gap)); }
+.c3__end { position: absolute; right: calc(100% - var(--x)); margin: 0; white-space: nowrap; font-size: 13px; line-height: 1.25; color: var(--text-2); }
+.c3__end--lo { top: .1rem; left: var(--x); right: auto; white-space: normal; width: max-content; max-width: calc(100% - var(--x) + var(--vw) + var(--gap)); }
+.c3__end--hi { top: 1.5rem; }
+@media (max-width: 340px) { .c3__ends { height: 4.3rem; } .c3__end--hi { top: 2.9rem; } }
+.js .c3__bar { transform: scaleX(0); transition: transform .5s var(--ease-out); transition-delay: calc(var(--i, 0) * 28ms); }
+.js .c3__raise { transition-delay: .55s; }
+.js .c3.is-drawn .c3__bar { transform: none; }
+
+/* ---- Chart 4 (session 14: no gridlines or tick row, every mark carries its value; gold lane = the subject, grey lane = the proposal) ---- */
+.c4 { --lw: 7rem; font-family: var(--sans); font-size: 13px; color: var(--text); position: relative; }
+.c4__head { display: grid; grid-template-columns: var(--lw) minmax(0, 1fr); align-items: start; row-gap: .15rem; }
+.c4__head p { margin: 0; }
+.c4__axh { grid-column: 1; grid-row: 1 / span 2; text-align: right; padding-right: .5rem; font-weight: 600; font-size: 13px; line-height: 1.2; }
+.c4__unit { grid-column: 2; grid-row: 1; color: var(--text-2); line-height: 1.25; padding-left: .5rem; }
+.c4__mk { grid-column: 2; grid-row: 2; color: var(--text-2); font-size: 13px; line-height: 1.25; padding-left: .5rem; }
+.c4__ticks, .c4__gl { display: none; }
+.c4__lanes { margin-top: .5rem; }
+.c4__lane { padding: .55rem 0 .15rem; }
+.c4__rows { position: relative; }
+.c4__ll { margin: 0 0 .3rem; font-weight: 600; font-size: 13px; line-height: 1.3; }
+.c4__row { display: grid; grid-template-columns: var(--lw) minmax(0, 1fr); align-items: center; min-height: 1.9rem; }
+.c4__rl { font-size: 13px; line-height: 1.2; color: var(--text-2); padding-right: .5rem; text-align: right; }
+.c4__trk { position: relative; height: 1.9rem; }
+.c4__zero { position: absolute; top: 0; bottom: 0; left: var(--lw); width: 2px; background: var(--gold); z-index: 1; }
+.c4__dot { position: absolute; top: 50%; left: var(--x); width: 1rem; height: 1rem; margin: -.5rem 0 0 -.5rem; border-radius: 50%; border: 2.5px solid var(--gold); background: var(--paper); box-sizing: border-box; z-index: 2; }
+.c4__span { position: absolute; top: 50%; left: var(--x); width: var(--w); height: .7rem; margin-top: -.35rem; background: var(--gold); transform-origin: 0 50%; z-index: 2; }
+.c4__v { position: absolute; top: 50%; transform: translateY(-50%); font-weight: 700; font-size: 14px; white-space: nowrap; z-index: 2; font-variant-numeric: tabular-nums; }
+.c4__v--r { left: calc(var(--x) + .85rem); }
+.c4__v--e { left: calc(var(--x) + .5rem); }
+.c4__v--l { right: calc(100% - var(--x) + .5rem); text-align: right; }
+.c4__ann { margin: .2rem 0 0; font-size: 13px; line-height: 1.3; color: var(--text-2); }
+.is-grey .c4__dot { border-color: var(--s-claim); }
+.is-grey .c4__span { background: var(--s-claim); }
+.is-grey .c4__ll { color: var(--text-2); }
+.js .c4__dot, .js .c4__v { opacity: 0; transition: opacity .35s var(--ease-out); }
+.js .c4__span { transform: scaleX(0); transition: transform .5s var(--ease-out) .4s; }
+.js .c4__span + .c4__v { transition-delay: .6s; }
+.js .c4.is-drawn .c4__dot, .js .c4.is-drawn .c4__v { opacity: 1; }
+.js .c4.is-drawn .c4__span { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .c3__bar, .js .c4__dot, .js .c4__v, .js .c4__span { transition: none !important; }
+  .js .c3__bar, .js .c4__span { transform: none; } .js .c4__dot, .js .c4__v { opacity: 1; }
+}
+
+/* r10-12 (hero part) removed in Slice 5b: the type hero is gone; css/hero.css owns the hero and the top padding of P1 (.hero--art + #story #open). */
+
+/* r10-9: a smaller back-to-top button on phones (34 px to see, 44 px to tap), tucked into the gutter */
+@media (max-width: 639px) {
+  .to-top { width: 34px; height: 34px; right: .5rem; bottom: .65rem; }
+  .to-top::before { content: ""; position: absolute; inset: -6px; }
+}
+/* Final review M7: the button is a solid paper chip with an ink glyph and hairline, never see-through, so it cannot sit transparently over the end of a text line
+   (it also steps aside over #close and the footer: boot.js .close-on, css/game.css). */
+.to-top { background: var(--paper); color: var(--text); border: 1px solid rgba(21, 27, 48, .55); }
+.to-top:focus-visible { outline-color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .to-top:hover { background: var(--paper-2); } }
+#chart-4 .chart__sub { font-size: .8125rem; }
+/* r10-5 / r10-6: on phones the stand-alone charts (3 and 4) take a tighter head so each whole figure fits the 398 px target (70% of a 568 px screen) */
+@media (max-width: 560px) {
+  .chart-solo .chart__head { margin-bottom: .6rem; }
+  .chart-solo .chart__title { font-size: 1.05rem; line-height: 1.22; }
+  .chart-solo .chart__sub { line-height: 1.35; }
+}
+
+/* ===== Section rhythm (session 14, Mir: "too much empty space between sections") =====================================================================
+   ONE break between sections: --break (3rem on phones, 4rem from 640px, 5rem from 1024px). Every band carries it once, as its bottom padding; nothing else adds
+   air between sections (no min-heights, no extra top paddings). Inside a section the rhythm is tight: a heading, then its text, then the next block. */
+:root { --break: 5rem; }
+@media (min-width: 640px) { :root { --break: 6.5rem; } }
+@media (min-width: 1024px) { :root { --break: 8rem; } }
+.band { padding-block: 0 var(--break); }
+.band--recessed { padding-block: var(--break); }
+.band--recessed + .band--recessed { padding-top: 0; }
+.band .prose > p:last-child { margin-bottom: 0; }   /* the break is the only air under a section's last paragraph */
+#sources-block { padding-bottom: .5rem; }
+.chapter-head { margin-bottom: clamp(1.1rem, .9rem + 1vw, 1.75rem); }
+.game .chapter-head { margin-bottom: 0; }
+.game--g1 .g1-live, .game--g2 .g2-live { margin-top: 1rem; }
+.chart-run > figure, .chart-solo { margin-bottom: 0; }
+
+/* Hand-off lines (Task 9b-1): the one sentence that carries the reader into and out of a game. Article prose, a little larger, italic; no box, no rule. */
+.handoff { font-family: var(--serif, inherit); font-style: italic; font-size: var(--fs-dek); line-height: 1.45; color: var(--text-2); max-width: var(--measure); }
+.chapter-head .handoff { margin: .7em 0 0; }
+.handoff--out { margin: 0 0 1.4em; }
+
+/* ===== Task 9b-2 (session 15): paper harmony, the sky carry-over, the gold ink =============================================================================
+   The page paper IS the games' paper (#f8f4ec, the art's ground), so a stage ends on the same colour the article starts on, and the charts, ladder and cards sit on
+   it with no pasted-on grey: the cool kit greys of the paper, the recessed tint, the hairlines and the grid take the same warm family. Ink stays #101828; the one
+   accent stays gold #d9a21b (gold.gen.css). */
+:root {
+  --paper: #F8F4EC;
+  --paper-2: #EFE9DD;
+  --step-bg: rgba(248, 244, 236, .94);
+  --rule: #DDD6C7;
+  --grid: #E4DDCF;
+  --s-rest: #B9B3A6;     /* the greys of the charts, warmed to sit on the paper */
+  --s-claim: #958E80;
+  --axis: #958E80;
+  --gold-ink: var(--accent-ink);   /* the counters' flash colour (g1/g2.css): gold as text, 4.7:1 on the paper (was undefined, so the flash fell back to ink) */
+  }
+/* chart chips and captions: outline only on a drawn thing, never a box around a note */
+.caveat { border: 0; padding-left: 0; padding-right: 0; font-style: italic; }
+.c3__chip { padding-left: .15rem; padding-right: .15rem; }
+
+/* Sky carry-over: the section that follows a game opens with that game's last sky, a soft wash into the paper (a background, not a box). The colours are the art's own skyWash
+   mid stop at its own opacity, each a one-colour rgba scrim (kit lint): Game 1 slice 8, the night street, #7d92b3; Game 2 slice 4, the gate at night, #526b91. Fix round 1: the wash ramps in from 0 at the stage edge to .2 at 18% and back to 0, so no hard line sits under the stage. #after-game1 is the wash itself
+   (its min-height is the wash, 40vh); #chart-4-block is long, so its wash is a 50vh gradient at the top. Reading contrast on it is measured by tests/sky_contrast.py. */
+#after-game1, #chart-4-block { padding-top: var(--break); }   /* the one section break, spent inside the wash; the game above gives its own bottom break up (below) */
+.band.game { padding-bottom: 0; }
+#after-game1 { min-height: 40vh; background: linear-gradient(to bottom, rgba(125, 146, 179, 0), rgba(125, 146, 179, .16) 18%, rgba(125, 146, 179, 0)); }
+#chart-4-block { background: linear-gradient(to bottom, rgba(82, 107, 145, 0), rgba(82, 107, 145, .2) 18%, rgba(82, 107, 145, 0)) no-repeat top left / 100% 50vh; }
+
+/* Mir, 7 Dec: room around the stand-alone charts (3 and 4) so a chart never starts right under a paragraph or runs into the next one */
+.chart-solo { margin-block: 2.5rem 2.75rem; }
+@media (min-width: 640px) { .chart-solo { margin-block: 3.25rem 3.5rem; } }
+.chart-solo .chart__head { margin-bottom: 1rem; }
+.chart-solo > .chart__note:first-of-type { margin-top: 1.25rem; }
+.chart-solo .chart__note + .chart__note { margin-top: .6rem; }
+/* chart 4 in Georgia: a wider label column so "The whole wage bill" stays on one line, and air between the two lanes */
+.c4 { --lw: 9.5rem; }
+@media (max-width: 380px) { .c4 { --lw: 7.75rem; } }
+.c4__lane { padding: 1.1rem 0 .35rem; }
+.c4__lane + .c4__lane { margin-top: .6rem; border-top: 1px solid var(--rule); }
+.c4__ll { margin-bottom: .55rem; }
+.c4__row { min-height: 2.2rem; }
+.c4__ann { margin-top: .5rem; }

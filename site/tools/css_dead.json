@@ -1,0 +1,4 @@
+{
+  "why": "Kit blocks in css/components.css that this page never uses. bundle.mjs drops every selector that needs one of these classes from the BUILT css/page.min.css only (components.css stays byte-identical to the kit). The build proves each class is absent from index.html, every script, gen.py and the copy, and fails if one is found.",
+  "classes": ["chip--key", "compare__after", "compare__handle", "compare__labels", "g-half", "g-tall", "g-third", "g-wide", "hero--media", "hero--scroll", "hero--split", "hero--stage", "hero--type", "hero__art", "hero__credit", "hero__media", "hero__stage", "hero__steps", "is-key", "k-bg", "k-fill", "k-stroke", "k-text", "ns-n", "number-scroll__stage", "number-scroll__value", "person__line", "person__name", "photo--full", "photo--inset", "photo--recon", "photo--wide", "photo-grid", "photo-pair", "progress", "quote", "quote--portrait", "video__play"]
+}

@@ -1,0 +1,14 @@
+{
+ "esbuild": "0.28.2",
+ "target": "chrome87",
+ "files": {
+  "boot.js": {
+   "rawBytes": 77652,
+   "gzipBytes": 27006
+  },
+  "css/page.min.css": {
+   "rawBytes": 70700,
+   "gzipBytes": 16067
+  }
+ }
+}

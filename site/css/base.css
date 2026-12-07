@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Base: reset, page, type, bands. Depends on tokens.css.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 4rem;
+}
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: var(--fs-body);
+  line-height: 1.62;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;   /* Chrome < 90 has no clip; hidden on body propagates to the viewport, so sticky still works */
+  overflow-x: clip;
+}
+img, video, svg, canvas, iframe { display: block; max-width: 100%; }
+img, video { height: auto; }
+button, input, select { font: inherit; color: inherit; }
+figure { margin: 0; }
+p { margin: 0 0 1.1em; }
+h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
+
+/* --- Links ---------------------------------------------------------------- */
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.prose a { text-decoration-color: var(--link-rule); }
+@supports (color: color-mix(in srgb, red 45%, transparent)) {
+  .prose a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+}
+.prose a:hover { text-decoration-color: currentColor; }
+
+/* --- Focus & skip link ---------------------------------------------------- */
+:focus-visible { outline: 2px solid var(--tds-news); outline-offset: 3px; }
+[data-theme="night"] :focus-visible { outline-color: #fff; }
+.skip-link {
+  position: absolute; left: var(--gutter); top: -100px; z-index: 100;
+  background: var(--text); color: var(--paper);
+  font: 500 var(--fs-small)/1 var(--sans); padding: .8em 1em; border-radius: var(--radius-ctl);
+}
+.skip-link:focus { top: 1rem; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+::selection { background: var(--sel-bg); }
+
+/* --- Themes: paper (default) and night (immersive chapters) ---------------- */
+[data-theme="night"] {
+  --surface: var(--night);
+  background: var(--night);
+  color: var(--text-night);
+  --text: var(--text-night);
+  --text-2: var(--text-night-2);
+  --text-3: var(--text-night-3);
+  --rule: var(--rule-night);
+  --grid: rgba(255, 255, 255, .1);
+  --axis: rgba(255, 255, 255, .45);
+  --s4: #AD4A9E;      /* plum lifted for night surface (validated) */
+  --s-rest: #475467;
+  --s-claim: #687382;
+  --link-rule: rgba(244, 245, 247, .45);
+  --step-bg: rgba(21, 27, 48, .92);
+}
+
+/* --- Bands: the page is a vertical stack of bands --------------------------- */
+.band { padding-block: var(--band-y); padding-inline: var(--gutter); position: relative; }
+.band--tight { padding-block: calc(var(--band-y) * .5); }
+.band:not([data-theme]):not(.band--recessed) + .band:not([data-theme]):not(.band--recessed) { padding-top: 0; }   /* consecutive paper bands share air */
+.band--recessed { background: var(--paper-2); --surface: var(--paper-2); }
+.col { margin-inline: auto; width: 100%; max-width: var(--measure); }
+.col--wide { max-width: var(--wide); }
+.col--max { max-width: var(--max); }
+.bleed { margin-inline: calc(var(--gutter) * -1); }
+
+/* --- Type roles ----------------------------------------------------------- */
+.display, .chapter-head h2, .hero__title {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: var(--display-tracking);
+  text-wrap: balance;
+}
+.prose { max-width: var(--measure); margin-inline: auto; hanging-punctuation: first; }
+.prose p { text-wrap: pretty; }
+.prose h3 {
+  font-family: var(--display); font-weight: 600; font-size: var(--fs-h3);
+  line-height: 1.2; margin: 2em 0 .6em; text-wrap: balance;
+}
+.prose strong { font-weight: 600; }
+.prose blockquote { margin: 1.6em 0; font-style: italic; color: var(--text-2); }
+.prose--dropcap > p:first-of-type::first-letter {
+  float: left; font-family: var(--display); font-weight: 500;
+  font-size: 4.3em; line-height: .8; margin: .07em .09em 0 0; color: var(--accent-ink);   /* the accent: Mir asked for it on both recent stories */
+}
+.ui { font-family: var(--sans); }
+.mono { font-family: var(--mono); }
+.num { font-variant-numeric: lining-nums proportional-nums; }
+.tnum { font-variant-numeric: lining-nums tabular-nums; }
+.lede { font-size: var(--fs-dek); line-height: 1.45; color: var(--text-2); }
+
+/* --- Reduced motion: everything static, nothing lost ---------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important; scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "rmg-minimum-wage-site",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Build pins for the RMG minimum-wage page. esbuild is resolved from ../node_modules (project root).",
+  "type": "module",
+  "devDependencies": { "esbuild": "0.28.2" },
+  "scripts": { "build": "node tools/bundle.mjs && node tools/api_scan.mjs" }
+}

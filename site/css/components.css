@@ -1,0 +1,477 @@
+/* ==========================================================================
+   Components. Each block is self-contained; delete what a story doesn't use.
+   Order: shell (masthead, hero, footer) → story blocks → charts → motion.
+   ========================================================================== */
+
+/* ===== Logo ============================================================== */
+.tds-logo { width: 100%; height: auto; aspect-ratio: 321.41 / 63.84; fill: currentColor; }
+
+/* ===== Masthead: logo top-left, sticky ===================================
+   One .masthead + one .masthead-bar, direct children of <body> before the hero, never
+   inside .hero or any wrapper with transform, filter or isolation (that breaks fixed and
+   the blend). Over the hero it sits where it always has. Once the reader scrolls (.is-small)
+   it shrinks and rises, turns white and blends by difference, so it reads on paper, night
+   and cards alike. Over the footer (.is-off) it hides: the footer has its own logo.
+   Phones/tablets (< 960px, where the text column reaches the logo): a bar of the page ground
+   sits behind the small logo so text scrolls under a clean edge instead of into the logo.
+   Anything pinned to the top of the screen starts below var(--mast).
+   No JS: the logo stays where it is over the hero and scrolls away with it. */
+.masthead {
+  position: absolute; top: var(--mast-y); left: var(--gutter); z-index: var(--z-masthead);
+}
+.masthead a { display: block; color: #fff; width: var(--logo-w); }
+.masthead--paper a { color: var(--tds-navy); }
+.masthead-bar { display: none; }
+.js body > .masthead {
+  position: fixed; transform-origin: 0 0;
+  transition: transform .3s var(--ease-out), opacity .3s, visibility 0s;
+}
+.js body > .masthead.is-small {
+  transform: translateY(calc(12px - var(--mast-y))) scale(.72);
+  mix-blend-mode: difference;
+}
+.js body > .masthead.is-small a { color: #fff; }
+.js body > .masthead.is-off {
+  opacity: 0; visibility: hidden;
+  transition: transform .3s var(--ease-out), opacity .3s, visibility 0s .3s;
+}
+@media (max-width: 959px) {
+  .js body > .masthead-bar {
+    display: block; position: fixed; inset: 0 0 auto 0; height: var(--mast); z-index: var(--z-mast-bar);
+    background: var(--surface);          /* the page ground; a story with a textured or night page sets its own */
+    box-shadow: 0 1px 0 var(--rule), 0 2px 14px rgba(16, 24, 40, .12);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .3s, visibility 0s .3s;
+  }
+  .js body > .masthead.is-small:not(.is-off) + .masthead-bar {
+    opacity: 1; visibility: visible; transition: opacity .3s, visibility 0s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js body > .masthead, .js body > .masthead.is-off, .js body > .masthead-bar,
+  .js body > .masthead.is-small:not(.is-off) + .masthead-bar { transition: none; }
+}
+
+/* ===== Hero ============================================================== */
+.hero { position: relative; isolation: isolate; }
+.hero__title {
+  font-size: var(--fs-hero); line-height: 1.02; max-width: 17ch;
+  margin-bottom: .32em;
+}
+.hero__dek {
+  font-size: var(--fs-dek); line-height: 1.42; max-width: 34rem;
+  color: var(--text-2); margin-bottom: 1.4rem;
+}
+.byline {
+  font: 400 var(--fs-small)/1.5 var(--sans); color: var(--text-2);
+  display: flex; flex-wrap: wrap; column-gap: 1.25rem; row-gap: .25rem; margin: 0;
+}
+.byline strong { font-weight: 600; color: var(--text); }
+
+/* --- Media hero: full-bleed photo or video, text bottom-left ------------- */
+.hero--media {
+  min-height: 100vh; min-height: 100svh; display: grid; align-items: end;
+  padding: 7rem var(--gutter) clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  background: var(--night);
+}
+.hero__media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.hero__media img, .hero__media video {
+  width: 100%; height: 100%; object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+}
+.hero__media::after {   /* scrim: only where the type sits, plus a whisper behind the logo */
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(11, 16, 34, .5) 0%, rgba(11, 16, 34, 0) 22%),
+    linear-gradient(to top, rgba(11, 16, 34, .92) 0%, rgba(11, 16, 34, .62) 34%, rgba(11, 16, 34, 0) 68%);
+}
+.hero--media .hero__body { max-width: var(--max); width: 100%; margin-inline: auto; }
+.hero--media .hero__dek { color: var(--text-night-2); }
+.hero--media .byline { color: var(--text-night-2); }
+.hero--media .byline strong { color: #fff; }
+.hero__credit {
+  position: absolute; right: var(--gutter); bottom: 1rem; margin: 0;
+  font: 400 .75rem/1.3 var(--sans); color: var(--text-night-3); max-width: 40ch; text-align: right;
+}
+
+/* --- Scroll hero: media holds, first scroll clears the title ------------- */
+.hero--scroll { min-height: 0; padding: 0; display: block; }
+.hero--scroll .hero__stage {
+  position: relative; height: 100vh; height: 100svh; display: grid; align-items: end;
+  padding: 7rem var(--gutter) clamp(2.5rem, 1.5rem + 4vw, 5rem); overflow: hidden;
+}
+/* The extra scroll room only exists where the scroll effect can play */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero--scroll { height: 190vh; height: 190svh; }
+    .hero--scroll .hero__stage { position: sticky; top: 0; }
+  }
+  .hero--scroll { view-timeline: --hero block; }
+  .hero--scroll .hero__body { animation: hero-clear linear both; animation-timeline: --hero; animation-range: contain 0% contain 38%; }
+  .hero--scroll .hero__media::after { animation: scrim-clear linear both; animation-timeline: --hero; animation-range: contain 0% contain 45%; }
+}
+@keyframes hero-clear { to { opacity: 0; transform: translateY(-6vh); } }
+@keyframes scrim-clear { to { opacity: .25; } }
+
+/* --- Stage hero (optional): the hero is also the story's first scene ------
+   <header class="hero hero--media hero--stage" data-theme="night" data-scrolly="opening">
+     <div class="hero__stage"> masthead, .hero__media, .hero__body </div>
+     <div class="hero__steps"> <div class="step"><div class="step__card">first fact</div></div> ... </div>
+   </header>
+   The stage holds (CSS sticky) while the cards rise over it; a story scrubs it with
+   TDS.steps('opening', {...}): push-in on .hero__media img, dissolve, .hero__body lifting
+   away. The headline is painted at load; it may lift and fade on scroll, never on entry. */
+.hero--stage { min-height: 0; padding: 0; display: block; }
+.hero--stage .hero__stage {
+  position: relative; display: grid; align-items: end; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
+  padding: 7rem var(--gutter) clamp(2.5rem, 1.5rem + 4vw, 5rem);
+}
+.hero--stage .hero__stage .hero__body { max-width: var(--max); width: 100%; margin-inline: auto; }
+.hero--stage .hero__steps { position: relative; z-index: 1; padding-top: 2rem; }
+.hero--stage .hero__steps .step { min-height: 0; padding-bottom: 2rem; }
+.js .hero--stage .hero__stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.js .hero--stage .hero__steps { margin-top: -30vh; margin-top: -30svh; padding-bottom: 20vh; padding-bottom: 20svh; padding-top: 0; }
+.js .hero--stage .hero__steps .step { min-height: 85vh; min-height: 85svh; padding-bottom: 0; }
+
+/* --- Split hero: paper, text left, portrait/photo right ------------------ */
+.hero--split { display: grid; min-height: 100vh; min-height: 100svh; background: var(--paper); }
+.hero--split .hero__body { padding: 6.5rem var(--gutter) 3rem; align-self: end; }
+.hero--split .hero__media { position: relative; inset: auto; z-index: 0; min-height: 56vh; min-height: 56svh; }
+.hero--split .hero__media::after { display: none; }
+@media (min-width: 900px) {
+  .hero--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  .hero--split .hero__body { padding: 8rem clamp(2rem, 4vw, 4.5rem) clamp(3rem, 6vw, 5.5rem) var(--gutter); }
+  .hero--split .hero__media { min-height: 100vh; min-height: 100svh; order: 2; }
+}
+@media (max-width: 899px) { .hero--split .hero__media { order: -1; } }
+
+/* --- Type hero: paper, title + a real graphic (chart, map, number) ------- */
+.hero--type { background: var(--paper); padding: clamp(6.5rem, 5rem + 5vw, 9rem) var(--gutter) var(--band-y); }
+.hero--type .hero__body { max-width: var(--max); margin-inline: auto; }
+.hero--type .hero__art { max-width: var(--max); margin: clamp(2rem, 4vw, 3.5rem) auto 0; }
+
+/* --- Hero entrance (hierarchy: title, then dek, then byline) ------------- */
+.js .hero__title, .js .hero__dek, .js .hero .byline { animation: rise var(--dur-scene) var(--ease-out) both; }
+.js .hero__dek { animation-delay: 90ms; }
+.js .hero .byline { animation-delay: 180ms; }
+.js .hero--media .hero__media img, .js .hero--media .hero__media video { animation: settle 1.8s var(--ease-out) both; }
+@keyframes rise { from { transform: translateY(14px); } }   /* moves, never fades: the headline is painted at load (LCP) */
+@keyframes settle { from { transform: scale(1.045); } }
+
+/* ===== Chapter head ====================================================== */
+.chapter-head { margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem); }
+.chapter-head h2 { font-size: var(--fs-h2); line-height: 1.06; max-width: 20ch; }
+.chapter-head .standfirst {
+  font-size: var(--fs-dek); line-height: 1.45; color: var(--text-2);
+  margin: .7em 0 0; max-width: 36rem;
+}
+
+/* ===== Photos ============================================================ */
+.photo img { width: 100%; }
+.photo--wide { max-width: var(--wide); margin-inline: auto; }
+.photo--full { margin-inline: calc(var(--gutter) * -1); }
+.photo--inset { max-width: var(--measure); margin-inline: auto; }
+figcaption, .caption {
+  font: 400 var(--fs-caption)/1.5 var(--sans); color: var(--text-3);
+  margin-top: .7rem; max-width: var(--measure);
+}
+.photo--full figcaption { padding-inline: var(--gutter); }
+.credit { color: var(--text-3); white-space: nowrap; }
+/* Reconstruction plate: the caption ("Reconstruction. AI-generated for The Daily Star, based on ..."
+   Not a photograph.") is part of the image and is never hidden, collapsed or revealed on hover. */
+.photo--recon figcaption { display: block; opacity: 1; visibility: visible; max-height: none; }
+figcaption .credit::before { content: " "; }
+
+.photo-pair { display: grid; gap: .5rem; max-width: var(--wide); margin-inline: auto; }
+@media (min-width: 720px) { .photo-pair { grid-template-columns: 1.45fr 1fr; } }
+.photo-pair img { width: 100%; height: clamp(15rem, 36vw, 34rem); object-fit: cover; }
+.photo-pair > figcaption { grid-column: 1 / -1; }
+
+.photo-grid {
+  display: grid; gap: .5rem; max-width: var(--max); margin-inline: auto;
+  grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(9rem, 16vw, 15rem);
+}
+.photo-grid img { width: 100%; height: 100%; object-fit: cover; }
+.photo-grid .g-wide { grid-column: span 4; grid-row: span 2; }
+.photo-grid .g-tall { grid-column: span 2; grid-row: span 2; }
+.photo-grid .g-half { grid-column: span 3; }
+.photo-grid .g-third { grid-column: span 2; }
+.photo-grid > figcaption { grid-column: 1 / -1; }
+@media (max-width: 719px) {
+  .photo-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 40vw; }
+  .photo-grid > * { grid-column: span 1 !important; grid-row: span 1 !important; }
+  .photo-grid .g-wide { grid-column: 1 / -1 !important; }
+}
+
+/* ===== Pull quote ======================================================== */
+.quote { max-width: 46rem; margin: clamp(2.5rem, 5vw, 4.5rem) auto; }
+.quote blockquote { margin: 0; }
+.quote p {
+  font: italic 400 clamp(1.55rem, 1.15rem + 1.7vw, 2.5rem)/1.24 var(--serif);
+  text-indent: -.42em; text-wrap: balance; margin: 0; color: var(--text);
+}
+.quote figcaption { font-size: var(--fs-small); color: var(--text-2); margin-top: 1.1rem; }
+.quote figcaption strong { color: var(--text); font-weight: 600; }
+.quote--portrait { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.5rem; align-items: start; }
+.quote--portrait > img { width: 5.5rem; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* ===== Number scroll: a big number only in context ======================
+   The number is anchored (sticky: right column on desktop, top of the screen
+   on phones) and the card that gives it meaning scrolls over it. Never a
+   standalone figure, never a row of figures, never repeated in the prose. */
+.number-scroll { position: relative; max-width: var(--max); margin-inline: auto; }
+.number-scroll__stage {
+  position: sticky; top: 0; z-index: 0; height: 50vh; height: 50svh;
+  display: grid; place-items: center; pointer-events: none;
+}
+@media (max-width: 959px) { .number-scroll__stage { padding-top: var(--mast); } }
+.number-scroll__value {
+  margin: 0; display: grid; place-items: center; text-align: center;
+  font-family: var(--display); font-stretch: var(--display-stretch); font-weight: 500;
+  font-size: clamp(6.5rem, 3rem + 24vw, 16rem); line-height: .84; letter-spacing: -.045em;
+  font-variant-numeric: lining-nums proportional-nums; color: var(--text);
+}
+.number-scroll__value > span { grid-area: 1 / 1; }
+.number-scroll__value small { font-size: .26em; letter-spacing: 0; font-weight: 400; margin-left: .12em; }
+.number-scroll__value > .is-key { color: var(--accent-ink); }
+.js .number-scroll__value > span {
+  opacity: 0; transform: translateY(.1em);
+  transition: opacity var(--dur) var(--ease-out), transform var(--dur-scene) var(--ease-out);
+}
+.js .number-scroll__value > span.is-active { opacity: 1; transform: none; }
+.number-scroll__steps { position: relative; z-index: 1; padding-bottom: 24vh; padding-bottom: 24svh; }
+.number-scroll .step { min-height: 72vh; min-height: 72svh; }
+.number-scroll .step__card { font-size: var(--fs-dek); line-height: 1.4; max-width: 24rem; }
+.ns-n { font-weight: 600; }
+.js .number-scroll .ns-n { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root:not(.js) .number-scroll__stage { display: none; }
+@media (min-width: 960px) {
+  .number-scroll { display: grid; grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
+  .number-scroll__stage { grid-column: 2; grid-row: 1; height: 100vh; height: 100svh; }
+  .number-scroll__steps { grid-column: 1; grid-row: 1; padding-block: 35vh; padding-block: 35svh; }
+  .number-scroll .step__card { box-shadow: none; }
+}
+
+/* ===== Timeline: dated rows, no dots, no spine =========================== */
+.timeline { list-style: none; margin: 0 auto; padding: 0; max-width: var(--measure); }
+.timeline li { display: grid; gap: .2rem 1.75rem; padding: 1.05rem 0; }
+.timeline li + li { border-top: 1px solid var(--rule); }
+@media (min-width: 640px) { .timeline li { grid-template-columns: 8.5rem 1fr; } }
+.timeline time { font: 500 var(--fs-small)/1.6 var(--sans); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.timeline p { margin: 0; }
+.timeline .is-key p { font-weight: 600; }
+
+/* ===== People: human anchors ============================================= */
+.people { display: grid; gap: 2.5rem 1.5rem; max-width: var(--wide); margin-inline: auto; }
+@media (min-width: 720px) {
+  .people { grid-template-columns: repeat(3, 1fr); }
+  .people .person:first-child { grid-column: span 2; grid-row: span 2; display: grid; grid-template-rows: 1fr auto; }
+  .people .person:first-child img { height: 100%; aspect-ratio: auto; min-height: 20rem; }
+}
+.person img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.people .person:first-child img { aspect-ratio: 5 / 4; }
+.person__name { font: 600 var(--fs-h3)/1.15 var(--display); margin: .9rem 0 .3rem; font-size: 1.25rem; color: var(--text); }
+.person__line { font: 400 var(--fs-ui)/1.5 var(--serif); color: var(--text-2); margin: 0; max-width: 34ch; }
+
+/* ===== Compare (before/after) ============================================ */
+.compare { max-width: var(--wide); margin-inline: auto; }
+.compare__stage { position: relative; --pos: 50%; overflow: hidden; touch-action: pan-y; }
+.compare__stage img { width: 100%; }
+.compare__after { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 0 0 var(--pos)); }
+.compare__stage::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px;
+  background: #fff; box-shadow: 0 0 0 1px rgba(11, 16, 34, .25); pointer-events: none;
+}
+.compare__range {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize;
+}
+.compare__range:focus-visible + .compare__handle { outline: 2px solid #fff; outline-offset: 3px; }
+.compare__handle {
+  position: absolute; top: 50%; left: var(--pos); width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border-radius: 50%; background: #fff; pointer-events: none; display: grid; place-items: center;
+  box-shadow: 0 2px 10px rgba(11, 16, 34, .3);
+}
+.compare__handle svg { width: 20px; height: 20px; fill: var(--tds-ink); }
+.compare__labels { display: flex; justify-content: space-between; font: 500 var(--fs-small)/1 var(--sans); color: var(--text-2); margin-top: .7rem; }
+
+/* ===== Video ============================================================= */
+.video { max-width: var(--wide); margin-inline: auto; }
+.video video, .video iframe { width: 100%; aspect-ratio: 16 / 9; background: #000; border: 0; }
+.video__facade { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; background: #000; }
+.video__facade img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; opacity: .9; transition: opacity var(--dur-fast); }
+@media (hover: hover) and (pointer: fine) { .video__facade:hover img { opacity: 1; } }
+.video__play {
+  position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px;
+  border-radius: 50%; background: rgba(11, 16, 34, .72); display: grid; place-items: center;
+}
+.video__play svg { width: 26px; height: 26px; fill: #fff; margin-left: 4px; }
+
+/* ===== Method / notes disclosure ========================================= */
+.method { max-width: var(--measure); margin: 0 auto; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.method summary {
+  list-style: none; cursor: pointer; padding: 1.1rem 0; display: flex; justify-content: space-between; gap: 1rem;
+  font: 600 var(--fs-ui)/1.3 var(--sans);
+}
+.method summary::-webkit-details-marker { display: none; }
+.method summary::after { content: "+"; font-weight: 400; font-size: 1.3em; line-height: .9; }
+.method[open] summary::after { content: "\2212"; }
+.method > div { padding-bottom: 1.5rem; font-size: var(--fs-ui); color: var(--text-2); }
+
+/* ===== Credits =========================================================== */
+.credits dl { display: grid; gap: 1rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin: 0 auto; max-width: var(--wide); padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.credits dt { font: 400 var(--fs-caption)/1.4 var(--sans); color: var(--text-3); }
+.credits dd { margin: .2rem 0 0; font: 500 var(--fs-ui)/1.45 var(--sans); }
+
+/* ===== Footer: logo + © left, social right =============================== */
+.site-footer { padding: clamp(2.5rem, 2rem + 2vw, 3.5rem) var(--gutter); }
+.site-footer__inner {
+  max-width: var(--max); margin-inline: auto; display: flex; flex-wrap: wrap;
+  align-items: flex-end; justify-content: space-between; gap: 1.75rem 2rem;
+}
+.site-footer__logo { display: block; width: clamp(140px, 6vw + 100px, 184px); color: #fff; }
+.site-footer__copy { font: 400 var(--fs-caption)/1.4 var(--sans); color: var(--text-night-3); margin: .85rem 0 0; }
+/* Credit lines under the logo: "Photographs: Name, Name", then any design or development line. Photo credits live
+   here, not on the pictures. */
+.site-footer__credits { font: 400 var(--fs-caption)/1.4 var(--sans); color: var(--text-night-2); margin: .85rem 0 0; max-width: 40rem; }
+.site-footer__credits + .site-footer__credits { margin-top: var(--sp-1); }
+.site-footer__credits + .site-footer__copy { margin-top: var(--sp-1); }
+
+/* ===== Inline figures and chips ==========================================
+   mark.hl--key: the story's key figure, on the accent. mark.hl: other figures the reader must find again, on a solid
+   plate. .chip: the same plate as a label (a date on a card, a series name above a chart, a map title). Padded and
+   solid on purpose: a faint band reads as nothing, and a figure must never touch the edge of its box. */
+mark.hl, mark.hl--key, .chip {
+  --hl-plate: var(--text); --hl-ink: var(--paper);
+  font-variant-numeric: lining-nums; border-radius: var(--radius-ctl);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+[data-theme="night"] mark.hl, [data-theme="night"] .chip { --hl-plate: #D5DAE4; --hl-ink: var(--night); }
+mark.hl { padding: .1em .36em; margin: 0 .08em; background: var(--hl-plate); color: var(--hl-ink); font-weight: 600; }
+mark.hl--key { padding: .12em .4em; margin: 0 .1em; background: var(--accent-ink); color: #fff; font-weight: 700; }
+.chip { display: inline-block; padding: .3em .6em; background: var(--hl-plate); color: var(--hl-ink); font: 600 var(--fs-caption)/1.2 var(--sans); }
+.chip--key, [data-theme="night"] .chip--key { background: var(--accent-ink); color: #fff; }
+
+/* ===== Back to top (story.js shows it after the hero, hides it over the footer) ===== */
+.to-top {
+  position: fixed; right: var(--gutter); bottom: 1rem; z-index: var(--z-progress);
+  width: 40px; height: 40px; display: grid; place-items: center;
+  border: 1px solid rgba(255, 255, 255, .28); border-radius: var(--radius-ctl);
+  background: var(--night-2); color: var(--text-night);
+  opacity: 0; visibility: hidden; transition: opacity var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast);
+}
+.to-top[hidden] { display: none; }
+.to-top.is-on { opacity: 1; visibility: visible; transition: opacity var(--dur-fast) var(--ease-out); }
+.to-top svg { width: 16px; height: 16px; fill: currentColor; }
+.to-top:focus-visible { outline: 2px solid var(--text-night); outline-offset: 2px; }
+.to-top:active { transform: scale(.96); }
+@media (hover: hover) and (pointer: fine) { .to-top:hover { background: #222A45; } }
+@media (prefers-reduced-motion: reduce) { .to-top, .to-top.is-on { transition: none; } }
+.social { display: flex; gap: .25rem; margin-right: -10px; }
+.social a { width: 44px; height: 44px; display: grid; place-items: center; color: var(--text-night-2); border-radius: 50%; transition: color var(--dur-fast), background-color var(--dur-fast); }
+@media (hover: hover) and (pointer: fine) { .social a:hover { color: #fff; background: rgba(255, 255, 255, .08); } }
+.social svg { width: 19px; height: 19px; fill: currentColor; }
+
+/* ===== Press feedback for every button-like control ====================== */
+.share a, .share button, .video__facade, .method summary { transition: transform var(--dur-fast) var(--ease-out); }
+.share a:active, .share button:active { transform: scale(.97); }
+.video__facade:active { transform: scale(.995); }
+
+/* ===== Share row (optional) ============================================== */
+.share { display: flex; gap: .5rem; align-items: center; font: 500 var(--fs-small)/1 var(--sans); color: var(--text-2); }
+.share a, .share button {
+  min-height: 44px; padding: 0 1rem; display: inline-flex; align-items: center; gap: .5rem;
+  border: 1px solid var(--rule); border-radius: var(--radius-ctl); background: transparent; text-decoration: none; cursor: pointer;
+}
+.share svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* ===== Reading progress (optional, CSS-only) ============================= */
+.progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .progress {
+    display: block; position: fixed; inset: 0 0 auto 0; height: 3px; z-index: var(--z-progress);
+    background: var(--accent); transform-origin: 0 50%;
+    animation: progress linear both; animation-timeline: scroll(root);
+  }
+}
+@keyframes progress { from { transform: scaleX(0); } }
+
+/* ===== Scrollytelling: sticky graphic, steps scroll past ================= */
+.scrolly { position: relative; max-width: var(--max); margin-inline: auto; }
+.scrolly__graphic {
+  position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; z-index: 0;
+}
+.scrolly__graphic > * { width: 100%; }
+@media (max-width: 959px) { .scrolly__graphic { padding-top: var(--mast); } }   /* room for the logo bar */
+.scrolly__steps { position: relative; z-index: 1; margin-top: -60vh; margin-top: -60svh; padding-bottom: 30vh; padding-bottom: 30svh; }
+.step { min-height: 85vh; min-height: 85svh; display: flex; align-items: center; pointer-events: none; }
+.step__card {
+  pointer-events: auto; max-width: 23rem; padding: 1.15rem 1.35rem;
+  background: var(--step-bg);
+  border: 1px solid var(--rule); font-size: var(--fs-ui); line-height: 1.55;
+  box-shadow: 0 8px 28px rgba(16, 24, 40, .08);
+}
+.step__card p:last-child { margin: 0; }
+[data-theme="night"] .step__card { box-shadow: none; }
+.js .step__card { opacity: .72; transition: opacity var(--dur) var(--ease-out); }
+.js .step.is-active .step__card { opacity: 1; }
+@media (min-width: 960px) {
+  .scrolly { display: grid; grid-template-columns: minmax(18rem, 25rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
+  .scrolly__graphic { grid-column: 2; grid-row: 1; }
+  .scrolly__steps { grid-column: 1; grid-row: 1; margin-top: 0; padding-block: 40vh; padding-block: 40svh; }
+  .step__card { background: transparent; border: 0; box-shadow: none; padding: 0; font-size: var(--fs-body); }
+  [data-theme="night"] .step__card { background: transparent; }
+}
+/* No JS or reduced motion: a clean static stack (graphic, then all steps) */
+:root:not(.js) .scrolly__graphic { position: relative; height: auto; }
+:root:not(.js) .scrolly__steps { margin-top: 2rem; padding: 0; }
+:root:not(.js) .step { min-height: 0; margin-bottom: 1rem; }
+
+/* ===== Fit: hold the graphic in the room above the active card ==========
+   .scrolly--fit (or TDS.steps(name, {fit: true})): the graphic is only as tall as its
+   chart. js/story.js sets --g-top (where the chart sticks), --g-room (the room
+   available) and --rail-end (where the rail ends, so the chart lets go as the
+   last card completes). No dead screen above or below the chart. Phones: the
+   chart sits above the line cards complete at; cards pass low. */
+.js .scrolly--fit .scrolly__graphic {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 0; bottom: var(--rail-end, 0px);
+  height: auto; display: block; padding: 0;
+}
+.js .scrolly--fit .scrolly__graphic > * {
+  position: -webkit-sticky; position: sticky; top: 20px; top: var(--g-top, 20px); margin-top: 0; margin-bottom: 0;
+}
+.js .scrolly--fit .scrolly__steps { margin-top: 0; padding-top: 0; padding-bottom: 0; }
+@media (max-width: 959px) {
+  .js .scrolly--fit .step { align-items: flex-end; min-height: 0; padding-top: 76vh; padding-bottom: 4vh; }
+}
+@media (min-width: 960px) { .js .scrolly--fit .step:last-child { min-height: 65vh; min-height: 65svh; } }
+
+/* ===== Step-synced highlight: data-state on [data-k] ======================
+   A step card names what it is about (<div class="step" data-focus="a b">); marks and
+   labels in the held graphic carry data-k="a". js/story.js sets data-state on each:
+     focus = named by this card (the accent)     seen = named by an earlier card (ink)
+     rest  = everything else (grey; labels stay readable, marks differ by fill).
+   Charts paint through --m / --t (see charts.css). For your own marks add a helper:
+   .k-fill (SVG fill), .k-stroke, .k-bg (background), .k-text (colour). */
+[data-state="focus"] { --m: var(--accent); --t: var(--accent-ink); }
+[data-state="seen"] { --m: var(--text); --t: var(--text); }
+[data-state="rest"] { --m: var(--s-rest); --t: var(--text-3); }
+.k-fill { fill: var(--m, currentColor); transition: fill var(--dur-state) var(--ease-out); }
+.k-stroke { stroke: var(--m, currentColor); transition: stroke var(--dur-state) var(--ease-out); }
+.k-bg { background-color: var(--m, transparent); transition: background-color var(--dur-state) var(--ease-out); }
+.k-text { color: var(--t, inherit); transition: color var(--dur-state) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .k-fill, .k-stroke, .k-bg, .k-text { transition: none; } }
+
+/* ===== Reveal on scroll (only when JS is present) ======================== */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity var(--dur-scene) var(--ease-out), transform var(--dur-scene) var(--ease-out); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }
+
+/* ===== Chrome < 88: no aspect-ratio. Images keep their natural ratio (set width and
+   height on every <img>); boxes that need the ratio get explicit sizes. ============ */
+@supports not (aspect-ratio: 1) {
+  .quote--portrait > img { height: 6.875rem; }                       /* 5.5rem wide, 4:5 */
+  .video video, .video iframe { height: calc(min(100vw - 2 * var(--gutter), var(--wide)) * .5625); }   /* 16:9 */
+  .video__facade img { height: auto; }
+  @media (max-width: 719px) { .person img { height: calc((100vw - 2 * var(--gutter)) * 1.25); } }    /* single column, 4:5 */
+}

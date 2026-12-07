@@ -1,0 +1,37 @@
+{
+ "_note": "Site-only copy that copy.json does not carry (merged by common.load_copy): chart captions and game UI microcopy. Each entry: text, ids (verified-numbers ids that account for its numerals), src (where it comes from). Mirror into copy.json / COPY.md when Mir next edits them.",
+ "c12.chip.household": {
+  "text": "Household of four",
+  "ids": [],
+  "src": "CHARTS.md v2.1, Chart 1+2 basis chips"
+ },
+ "c4.note2": {
+  "text": "These are two different measures. BGMEA's 12-15% is wages as a share of the factory price, the basis of this estimate. Reuters' 10 to 13 percent is labour's share of the industry's costs.",
+  "ids": [
+   "share_bgmea",
+   "share_reuters"
+  ],
+  "src": "R7 d-P24 (GEMINI_LOG.md): Reuters 10-13% of the industry's costs (P24, share_reuters) versus BGMEA 12-15% of FOB, the factory price (share_bgmea; method.game2); P24 itself is untouched"
+ },
+ "g1.end.cue": {
+  "text": "The month, line by line, is just below",
+  "ids": [],
+  "src": "R7 a6 (gemini-round-7.md): a cue to the receipt below the fold at Stop 8; no numerals. Mir/Zyma to confirm the wording at the read-through"
+ },
+ "close.aria.loan": {
+  "text": "Borrowed from the samity: {borrowed}.",
+  "ids": [],
+  "src": "R12 r12-6 (session 11): the close snapshot's screen-reader label named the shortfall but not the loan; the {borrowed} value is the snapshot's own, already shown in the key (verified). Mir to confirm at the read-through"
+ },
+ "c4.sub.short": {
+  "text": "From Tk 17,000 to Tk 25,166, on a $3.50 factory shirt that sells for $10, landed in the US, duty included, if buyers pay the full cost. Estimates.",
+  "ids": [
+   "wage_g4",
+   "glwc_sat",
+   "fob_tee",
+   "shelf_example",
+   "glwc_sat_shelf"
+  ],
+  "src": "R10 r10-6 (session 10): shortens copy.json c4.sub (179 chars) to ~145 so Chart 4 fits its 398 px target; every fact and id kept (axis unit 'US cents added per shirt' carries the dropped phrase). Mir to confirm at the read-through; mirror into copy.json/COPY.md later"
+ }
+}

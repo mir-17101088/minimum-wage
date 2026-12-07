@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["C:\\Users\\Asus\\Desktop\\Daily Star Story System\\tools\\story\\serve.py", "site", "5181"],
+      "port": 5181
+    },
+    {
+      "name": "lab",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5183", "--bind", "127.0.0.1", "--directory", "lab"],
+      "port": 5183
+    }
+  ]
+}

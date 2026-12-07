@@ -1,0 +1,6 @@
+node_modules/
+lab/
+docs/
+.claude/settings.local.json
+__pycache__/
+*.pyc

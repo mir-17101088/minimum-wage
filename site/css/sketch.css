@@ -1,0 +1,43 @@
+/* Sketch player (Task 3): the full-viewport hand-drawn SVG slices, the walk layers and the breathing. Each slice is a div.sk-slice holding one <svg> per layer;
+   a walk moves those svgs with a CSS translate3d (will-change only while walking, so Chrome 87 composites them) and fades the incoming div. Only transform and
+   opacity animate (plus stroke-dashoffset for lines that draw in). No filters. Breathing runs only while the host carries .sk-breathe (the player removes it
+   off-screen, under reduced motion, in Save-Data and while a walk is playing). Chrome 87 safe: no inset, no aspect-ratio. */
+
+.sk-host { position: relative; overflow: hidden; background: var(--paper, #fff); }
+.sk-slice { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+/* Layer svgs may paint beyond their box (art outside the crop or the viewBox slides in as a layer moves); the slice div clips them */
+.sk-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.sk-walking .sk-mv { will-change: transform; }
+.sk-walking .sk-slice { will-change: opacity; }
+
+/* Wrappers around the sky groups and the figure: the breathing keyframes set a transform on them, never on the art itself */
+.sk-drift, .sk-fig { transform-box: fill-box; }
+
+/* A state group that is off: faded out and not clickable. show(id, true) removes the class. */
+.sk-st { transition: opacity 600ms ease-out; }
+.sk-off { opacity: 0; pointer-events: none; }
+.sk-instant .sk-st { transition: none; }
+
+/* Breathing: sky stroke groups drift, the figure breathes. Three keyframes, all transform. */
+@keyframes sk-drift-a { from { transform: translate(0, 0); } to { transform: translate(22px, -5px); } }
+@keyframes sk-drift-b { from { transform: translate(0, 0); } to { transform: translate(-18px, 4px); } }
+@keyframes sk-breathe { from { transform: translateY(0) scaleY(1); } to { transform: translateY(-2px) scaleY(1.012); } }
+
+.sk-breathe .sk-drift { animation: sk-drift-a 11s ease-in-out infinite alternate; }
+.sk-breathe .sk-drift.sk-d1 { animation-name: sk-drift-b; animation-duration: 14s; }
+.sk-breathe .sk-drift.sk-d2 { animation-duration: 17s; animation-delay: -6s; }
+.sk-breathe .sk-fig { transform-origin: 50% 100%; animation: sk-breathe 3.6s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-breathe .sk-drift, .sk-breathe .sk-fig { animation: none; }
+  .sk-st { transition: none; }
+}
+
+/* Task 6: state groups carry opacity="0" or "1" attributes from the art; a CSS rule beats them, so show() (which only removes .sk-off) really shows a group */
+.sk-st:not(.sk-off) { opacity: 1; }
+/* a hovered or focused pick: the purchase shown faintly in the bag */
+.sk-st.sk-peek:not(.sk-off) { opacity: .5; }
+/* the fan of notes in her hand thins as the pay goes */
+.sk-host [id^="note-"] { transition: opacity 500ms ease-out; }
+.sk-host .sk-note-gone { opacity: 0; }
+.sk-instant [id^="note-"] { transition: none; }

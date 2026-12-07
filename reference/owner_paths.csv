@@ -1,0 +1,10 @@
+path,buyer,wage,price_c,wages_c,other_c,kept_c,kept_round,kept_tk,loss,paid_buyer,paid_kabir,paid_workers,worker_tk,short_law,short_living,lakh,ending,events_s1,events_s2,events_s3
+go-yes-w12500,yes,w12500,360,42,282.31,35.69,36,45,False,10,-10.0,15.12,12500,4500,12666,0,workers,raise|arrive,price-move|arrive,payday|ending
+go-yes-w17000,yes,w17000,360,57.12,282.31,20.57,21,26,False,10,5.12,0,17000,0,8166,13.5,shared,raise|arrive,price-move|arrive,payday|ending
+go-yes-w25166,yes,w25166,360,84.558,282.31,-6.868,7,9,True,10,32.558,0,25166,0,0,37.998,living,raise|arrive,price-move|arrive,payday|ending
+go-no-w12500,no,w12500,350,42,282.31,25.69,26,32,False,0,0.0,15.12,12500,4500,12666,0,workers,raise|arrive,arrive,payday|ending
+go-no-w17000,no,w17000,350,57.12,282.31,10.57,11,13,False,0,15.12,0,17000,0,8166,13.5,kabir,raise|arrive,arrive,payday|ending
+go-no-w25166,no,w25166,350,84.558,282.31,-16.868,17,21,True,0,42.558,0,25166,0,0,37.998,living,raise|arrive,arrive,payday|ending
+go-cut-w12500,cut,w12500,347,42,282.31,22.69,23,28,False,-3,3.0,15.12,12500,4500,12666,0,workers,raise|arrive,price-move|arrive,payday|ending
+go-cut-w17000,cut,w17000,347,57.12,282.31,7.57,8,9,False,-3,18.12,0,17000,0,8166,13.5,twice,raise|arrive,price-move|arrive,payday|ending
+go-cut-w25166,cut,w25166,347,84.558,282.31,-19.868,20,25,True,-3,45.558,0,25166,0,0,37.998,living,raise|arrive,price-move|arrive,payday|ending

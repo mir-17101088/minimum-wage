@@ -1,0 +1,92 @@
+/* Game 1 (Task 6): the full-viewport sketch walk. The stage is the scene host (css/sketch.css); over it sit the counter, the one line, the back arrow, the
+   tags or cards (the choices) and, at the end, "Walk again". One accent: the page gold #d9a21b (hover and the counter flash). No stripes, no big boxes.
+   Chrome 87 safe: no inset, no aspect-ratio, no gap on block layouts. Without JS none of this shows (css/game.css hides .game__live until .is-live). */
+
+.game--g1 { padding-inline: 0; padding-bottom: 0; }
+.game--g1 > .col { padding-inline: var(--gutter); }
+.game--g1 .g1-live { max-width: none; margin: 1.25rem 0 0; }
+.g1-stage {
+  position: relative; width: 100%; overflow: hidden; background: var(--paper);
+  height: 100vh; height: calc(var(--vh, 1vh) * 100); min-height: 440px;
+}
+@media (max-width: 959px) { .g1-stage { height: calc(100vh - var(--mast)); height: calc(var(--vh, 1vh) * 100 - var(--mast)); } }
+.game--g1 .g1-stage .stage-host {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; flex: none; min-height: 0; max-height: none; border: 0; background: var(--paper); touch-action: pan-y;
+}
+
+/* HUD: the counter top-left, back top-right, the one line under them. Text sits on a soft paper glow so it reads over every sky. */
+.g1-hud {
+  position: absolute; left: 0; top: 0; width: 100%; box-sizing: border-box; padding: 12px var(--gutter) 0; pointer-events: none; font-family: var(--sans); color: var(--text);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "counter back" "line line"; align-items: start;
+}
+.g1-hud > * { pointer-events: auto; }
+.g1-money { grid-area: counter; display: flex; flex-wrap: wrap; align-items: baseline; text-shadow: 0 0 10px var(--paper), 0 0 4px var(--paper), 0 0 2px var(--paper); }
+.g1-money__label { order: 2; margin-left: 8px; font: 700 .8125rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+.g1-money__num { order: 1; padding: 0; font: 800 clamp(1.9rem, 1.2rem + 3vw, 3.4rem)/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.01em; color: var(--text); }
+.g1-money__num { color: var(--warm, var(--text)); transition: color .7s ease; } /* --warm: the amber tint the view sets as the money runs low */
+.g1-money__num.readout-flash { background: transparent; color: var(--gold-ink, var(--text)); text-shadow: 0 0 14px var(--gold-soft); transition: color .06s ease; } /* more weight than the tint: the flash shows over it too */
+/* the red label: she is short, or she borrowed. Inside the game the one-accent rule does not apply. */
+.g1-money__flag {
+  order: 2; margin-left: 10px; padding: 3px 9px 4px; border-radius: 999px; background: #c0392b; color: #fff; font: 700 .875rem/1.15 var(--sans); text-shadow: none; white-space: nowrap;
+  opacity: 0; transform: translateY(-4px) scale(.96); transform-origin: left center; transition: opacity .5s ease, transform .5s ease; pointer-events: none;
+}
+.g1-money__flag.is-on { opacity: 1; transform: none; }
+.g1-money__flag:empty { display: none; }
+.g1-money__pv { order: 3; flex: 1 0 100%; min-height: 1.1rem; margin-top: 2px; font: 600 .875rem/1.25 var(--sans); color: var(--text-2); opacity: .6; }
+.g1-back {
+  grid-area: back; display: flex; align-items: center; justify-content: center; width: 44px; min-width: 44px; height: 44px; min-height: 44px; margin: -4px -6px 0 12px; padding: 0;
+  border: 1.5px solid var(--text); border-radius: 50%; background: rgba(248, 244, 236, .82); color: var(--text); cursor: pointer;
+}
+.g1-back:hover { background: var(--gold-soft); }
+.g1-line {
+  grid-area: line; box-sizing: border-box; max-width: 22rem; margin: 8px 0 0; padding: 0; font: 600 clamp(.9375rem, .85rem + .5vw, 1.125rem)/1.35 var(--sans);
+  color: var(--text); text-shadow: 0 0 10px var(--paper), 0 0 4px var(--paper), 0 0 2px var(--paper);
+}
+.g1-line:focus { outline: none; }
+.g1-line:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.g1-line, .g1-end { transition: opacity .7s ease .15s; }
+.g1-line.is-away, .g1-end.is-away { opacity: 0; transition-duration: .3s; transition-delay: 0s; }
+/* the end: a few lines over the paper of the room, no box */
+.g1-end { position: absolute; left: var(--gutter); bottom: 78px; box-sizing: border-box; max-width: min(26rem, calc(100% - 2 * var(--gutter))); color: var(--text); text-shadow: 0 0 10px var(--paper), 0 0 5px var(--paper), 0 0 2px var(--paper); }
+.g1-end[hidden] { display: none; }
+.g1-end p { margin: 0; }
+.g1-end__line { font: 700 clamp(1rem, .9rem + .5vw, 1.25rem)/1.35 var(--sans); }
+.g1-end__ww { margin-top: 6px; font: 600 clamp(.875rem, .82rem + .3vw, 1rem)/1.4 var(--sans); color: var(--text-2); }
+.g1-end__ww[hidden] { display: none; }
+.g1-options { display: none; } /* the controller's own option buttons: kept in the DOM for its lock and state, never shown */
+
+/* "Walk again": the one control left at the end, small, bottom right */
+.game--g1 .g1-again {
+  position: absolute; right: var(--gutter); bottom: 18px; flex: none; width: auto; min-width: 0; min-height: 44px; padding: 0 20px; border-width: 1.5px; font-size: .9375rem;
+}
+
+/* Tags: transparent real buttons over the drawn tags; they fade in once placed */
+.sk-tags { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.sk-tags { opacity: 0; transition: opacity 500ms ease-out; }
+.sk-tags.is-in { opacity: 1; }
+.sk-instant .sk-tags { transition: none; }
+.sk-tag {
+  position: absolute; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; padding: 2px 6px;
+  border: 0; border-radius: 6px; background: transparent; color: #2a1f18; font: 700 .78125rem/1.15 var(--sans); text-align: center; cursor: pointer; pointer-events: auto;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.sk-tag__tk { margin-top: 1px; font-weight: 600; font-size: .8125rem; color: #594333; }
+.sk-tag:hover { background: rgba(217, 162, 27, .2); }
+.sk-tag:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.sk-tag:active { background: rgba(217, 162, 27, .34); }
+.sk-nopick .sk-tags { pointer-events: none; }
+
+/* Cards: one row at the bottom (phones, or when the drawn tags would be too small or would overlap) */
+.sk-tags--cards { display: flex; align-items: stretch; left: 8px; right: 8px; top: auto; bottom: 10px; width: auto; height: auto; }
+.sk-tags--cards .sk-tag {
+  position: static; flex: 1 1 0; min-width: 0; min-height: 58px; margin-left: 8px; padding: 6px; background: #fcf9f2; border: 1.5px solid #4a372a; border-radius: 4px 7px 5px 6px;
+  box-shadow: 2px 3px 0 rgba(89, 67, 51, .14); font-size: .8125rem; overflow-wrap: anywhere;
+}
+.sk-tags--cards .sk-tag:first-child { margin-left: 0; }
+.sk-tags--cards .sk-tag:hover { background: #f6ecd4; }
+.sk-tags--cards .sk-tag__tk { font-size: .75rem; }
+
+/* Desktop: the small logo is fixed top-left over the page, so the counter starts below it */
+@media (min-width: 960px) { .g1-hud { padding-top: calc(var(--mast) + 4px); } }
+@media (max-width: 400px) { .g1-line { max-width: 17rem; } }
+@media (prefers-reduced-motion: reduce) { .sk-tags, .g1-line, .g1-end, .g1-money__num, .g1-money__flag { transition: none; } }

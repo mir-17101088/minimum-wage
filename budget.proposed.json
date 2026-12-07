@@ -1,0 +1,6 @@
+{
+  "js_kb": 45,
+  "doc_css_kb": 45,
+  "reason": "game JS/CSS exempt from page weight (CLAUDE.md, Mir 6 Dec 2026). Measured after the final-review fixes (perf.py site --runs 3 --width 360 --cpu 6): js_kb 44.28 (boot.js 26.6 gz, story.js, view/charts.js), doc_css_kb 44.18 (HTML 30 gz with the inline hero art and the static game summaries, plus css/page.min.css 14.3 gz). Limits are the measured values rounded up to the next whole KB so the gate still catches any growth.",
+  "approved": "PENDING: Mir"
+}

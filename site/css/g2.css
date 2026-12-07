@@ -1,0 +1,185 @@
+/* Game 2 v2 (Mir, 7 Dec 2026): "The factory owner's calculations" as one shirt and three hands. The stage is the scene host (css/sketch.css); over it sit
+   the money panel (what the buyer pays, materials and running costs, workers' wages, what Kabir keeps or loses: an SVG bar and four rows under a big figure),
+   the back arrow, the scene text (who decides, the line, the question), the choice cards with "Go with this" and, at the gate, the verdict and "Start again".
+   Inside the games the house kit's rules do not apply: wages are ink blue, what Kabir keeps is the page gold, a loss is red. Type: the page font (Georgia).
+   Phones first (320 px up): the panel across the top, the cards at the bottom. Desktop (960 px up): the panel and the scene text top-left, the cards bottom-right.
+   Chrome 87 safe: no inset, no aspect-ratio, no gap on block layouts, no container queries. Without JS none of this shows (css/game.css hides .game__live). */
+
+.game--g2 { padding-inline: 0; padding-bottom: 0; }
+.game--g2 > .col { padding-inline: var(--gutter); }
+.game--g2 .g2-live { max-width: none; margin: 1.25rem 0 0; }
+.g2-stage {
+  --g2-ink: #2b2420; --g2-wage: #3f5f8a; --g2-cost: #bdb2a6; --g2-loss: #b3261e; --g2-buyer: #4d4038; --g2-glass: rgba(248, 244, 236, .94);
+  position: relative; width: 100%; overflow: hidden; background: var(--paper); color: var(--g2-ink);
+  height: 100vh; height: calc(var(--vh, 1vh) * 100); min-height: 520px;
+}
+@media (max-width: 959px) { .g2-stage { height: calc(100vh - var(--mast)); height: calc(var(--vh, 1vh) * 100 - var(--mast)); } }
+.game--g2 .g2-stage .stage-host {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; flex: none; min-height: 0; max-height: none; border: 0; background: var(--paper); touch-action: pan-y;
+}
+
+/* ---- the HUD: the panel, the back arrow, the scene text ---- */
+.g2-hud {
+  position: absolute; left: 0; top: 0; z-index: 2; width: 100%; box-sizing: border-box; pointer-events: none;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "panel back" "scene scene"; align-items: start;
+}
+.g2-hud > * { pointer-events: auto; }
+.g2-panel { grid-area: panel; box-sizing: border-box; padding: 10px 12px 8px var(--gutter); background: var(--g2-glass); box-shadow: 0 1px 0 rgba(43, 36, 32, .14); }
+.g2-back {
+  grid-area: back; display: flex; align-items: center; justify-content: center; align-self: stretch; box-sizing: border-box; width: 56px; min-width: 56px; min-height: 44px; margin: 0; padding: 0;
+  border: 0; border-radius: 0; background: var(--g2-glass); color: var(--g2-ink); cursor: pointer; box-shadow: 0 1px 0 rgba(43, 36, 32, .14);
+}
+.g2-back[hidden] { display: flex; visibility: hidden; }
+.g2-back:hover { background: var(--gold-soft); }
+.g2-panel__head { margin: 0; font: 400 .75rem/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #5b5048; }
+.g2-panel__kept { display: flex; flex-wrap: wrap; align-items: baseline; margin: 2px 0 0; }
+.g2-panel__num { font: 700 2.125rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--g2-ink); transition: color .4s ease; }
+.g2-panel__num.is-loss { color: var(--g2-loss); }
+.g2-panel__tk { margin-left: 8px; font: 400 .8125rem/1.2 var(--sans); color: #5b5048; }
+
+.g2-bar { position: relative; margin: 8px 0 16px; height: 20px; }
+.g2-bar__svg { display: block; width: 100%; height: 20px; overflow: visible; }
+.g2-bar__cost { fill: var(--g2-cost); }
+.g2-bar__break { stroke: var(--paper); stroke-width: 4; fill: none; }
+.g2-bar__wage { fill: var(--g2-wage); }
+.g2-bar__kept { fill: var(--gold); }
+.g2-bar__loss { fill: var(--g2-loss); }
+.g2-bar__tick { position: absolute; top: -3px; width: 2px; height: 26px; margin-left: -1px; background: var(--g2-ink); }
+.g2-bar__tickv { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); font: 400 .6875rem/1.2 var(--sans); white-space: nowrap; color: var(--g2-ink); }
+
+.g2-rows { margin: 0; padding: 0; font: 400 .8125rem/1.3 var(--sans); }
+.g2-row { display: flex; align-items: center; justify-content: space-between; padding: 1px 0; }
+.g2-row dt { display: flex; align-items: center; margin: 0; }
+.g2-row dd { margin: 0 0 0 8px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.g2-row dd.is-loss { color: var(--g2-loss); }
+.g2-row--price { margin-bottom: 2px; padding-bottom: 3px; border-bottom: 1px solid rgba(43, 36, 32, .18); }
+.g2-sw { flex: none; display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 2px; }
+.g2-sw--other { background: var(--g2-cost); }
+.g2-sw--wages { background: var(--g2-wage); }
+.g2-sw--kept { background: var(--gold); }
+.g2-panel.is-loss .g2-sw--kept { background: var(--g2-loss); }
+.g2-panel__month { margin: 5px 0 0; min-height: 1.25em; font: 400 .78125rem/1.3 var(--sans); color: #5b5048; }
+
+.g2-scene { grid-area: scene; box-sizing: border-box; max-width: 34rem; padding: 12px var(--gutter) 0; transition: opacity .5s ease .1s; }
+.g2-scene p { margin: 0; text-shadow: 0 0 10px var(--paper), 0 0 4px var(--paper), 0 0 2px var(--paper); }
+.g2-who {
+  display: inline-block; margin: 0 0 6px !important; padding: 3px 9px; border-radius: 999px; background: var(--g2-ink); color: var(--paper);
+  font: 400 .6875rem/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; text-shadow: none !important;
+}
+.g2-who[hidden] { display: none; }
+.g2-who[data-who="buyer"] { background: var(--g2-buyer); }
+.g2-who[data-who="kabir"] { background: var(--gold); color: var(--g2-ink); }
+.g2-line { font: 400 1.0625rem/1.3 var(--sans); }
+.g2-line:focus { outline: none; }
+.g2-line:focus-visible { outline: 2px solid var(--g2-ink); outline-offset: 3px; }
+.g2-q { margin-top: 4px !important; font: 700 1.0625rem/1.3 var(--sans); }
+.g2-q[hidden] { display: none; }
+
+/* ---- the cards ---- */
+.g2-cards {
+  position: absolute; left: 0; bottom: 0; z-index: 3; width: 100%; box-sizing: border-box; padding: 18px var(--gutter) 12px;
+  background: linear-gradient(to top, rgba(248, 244, 236, .97) 72%, rgba(248, 244, 236, 0)); transition: opacity .4s ease .1s;
+}
+.g2-cards[hidden] { display: none; }
+.g2-card {
+  display: block; width: 100%; box-sizing: border-box; min-height: 44px; margin: 0 0 7px; padding: 8px 12px; border: 1.5px solid var(--g2-ink); border-radius: 10px;
+  background: rgba(248, 244, 236, .97); color: var(--g2-ink); font: inherit; text-align: left; cursor: pointer; transition: background-color .2s ease, border-color .2s ease;
+}
+.g2-card:hover { background: #fdf6e3; }
+.g2-card:focus-visible { outline: 2px solid var(--g2-ink); outline-offset: 2px; }
+.g2-card__t { display: block; font: 700 1rem/1.25 var(--sans); }
+.g2-card__s { display: block; margin-top: 2px; font: 400 .8125rem/1.3 var(--sans); color: #5b5048; }
+.g2-card__eff { font-weight: 700; color: var(--g2-ink); }
+.g2-card__eff.is-loss { color: var(--g2-loss); }
+
+/* ---- the verdict at the gate ---- */
+.g2-end {
+  position: absolute; left: 0; bottom: 0; z-index: 3; box-sizing: border-box; width: 100%; max-height: calc(100% - 128px); overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 14px var(--gutter) 76px; background: rgba(248, 244, 236, .97); border-top: 1px solid rgba(43, 36, 32, .16); transition: opacity .5s ease .1s;
+}
+.g2-end[hidden] { display: none; }
+.g2-end p { margin: 0; }
+.g2-end__title { margin: 0 0 6px; font: 700 1.375rem/1.15 var(--sans); }
+.g2-end__title:focus { outline: none; }
+.g2-end__body { font: 400 .9375rem/1.4 var(--sans); }
+.g2-end__h { margin: 12px 0 4px !important; font: 400 .6875rem/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #5b5048; }
+.g2-paid { margin: 0; padding: 0; list-style: none; font: 400 .8125rem/1.3 var(--sans); }
+.g2-paid__row { display: flex; align-items: center; padding: 2px 0; }
+.g2-paid__who { flex: none; width: 4.6em; font-weight: 700; }
+.g2-paid__bar { flex: 1 1 auto; min-width: 60px; height: 14px; margin: 0 8px; }
+.g2-paid__axis { stroke: var(--g2-ink); stroke-width: 1; }
+.g2-paid__fill--buyer { fill: var(--g2-buyer); }
+.g2-paid__fill--kabir { fill: var(--gold); }
+.g2-paid__fill--workers { fill: var(--g2-wage); }
+.g2-paid__fill.is-gain { opacity: .45; }
+.g2-paid__v { flex: 0 1 10.5em; text-align: right; }
+.g2-whatif { margin-top: 10px; }
+.g2-whatif__row { margin: 0 0 4px; }
+.g2-whatif__h { margin: 0 0 4px !important; font: 400 .8125rem/1.3 var(--sans); color: #5b5048; }
+.g2-whatif__b {
+  min-height: 36px; margin: 0 6px 6px 0; padding: 4px 12px; border: 1.2px solid var(--g2-ink); border-radius: 999px; background: transparent; color: var(--g2-ink);
+  font: 400 .8125rem/1 var(--sans); cursor: pointer;
+}
+.g2-whatif__b[aria-pressed="true"] { background: var(--g2-ink); color: var(--paper); }
+.g2-whatif__b:focus-visible { outline: 2px solid var(--g2-ink); outline-offset: 2px; }
+.g2-end__sens { margin-top: 8px !important; font: 400 .78125rem/1.35 var(--sans); color: #5b5048; }
+.g2-at-end .g2-rows, .g2-at-end .g2-panel__month { display: none; }
+.g2-at-end .g2-scene { padding-top: 8px; }
+
+.g2-scene.is-away, .g2-cards.is-away, .g2-end.is-away { opacity: 0; pointer-events: none; transition-duration: .3s; transition-delay: 0s; }
+.g2-options { display: none; } /* the controller's own option buttons: kept in the DOM for its lock and state, never shown */
+
+/* "Start again": the one control left at the gate, small, bottom right */
+.game--g2 .g2-again {
+  position: absolute; right: var(--gutter); bottom: 16px; z-index: 4; flex: none; width: auto; min-width: 0; min-height: 44px; padding: 0 20px; border-width: 1.5px; font-size: .9375rem;
+}
+
+/* small phones: tighter panel and cards */
+@media (max-width: 359px) {
+  .g2-panel { padding-top: 8px; padding-bottom: 6px; }
+  .g2-panel__num { font-size: 1.75rem; }
+  .g2-row--other { display: none; }
+  .g2-panel__month { display: none; }
+  .g2-scene { padding-top: 8px; }
+  .g2-line, .g2-q { font-size: .9375rem; }
+  .g2-card { padding: 6px 10px; margin-bottom: 5px; }
+  .g2-card__t { font-size: .9375rem; }
+  .g2-card__s { font-size: .75rem; }
+  .g2-end { max-height: calc(100% - 104px); }
+  .g2-end__title { font-size: 1.1875rem; }
+  .g2-end__body { font-size: .875rem; }
+}
+@media (max-height: 640px) and (max-width: 959px) {
+  .g2-cards { padding-top: 8px; padding-bottom: 8px; }
+  .g2-who { display: none !important; }
+  .g2-card__why { display: none; }
+  .g2-card { min-height: 40px; }
+}
+@media (max-width: 959px) {
+  .game--g2 .g2-again { left: var(--gutter); right: var(--gutter); bottom: 10px; width: auto; justify-content: center; background: var(--paper); }
+  .g2-end { padding-bottom: 68px; }
+}
+
+/* Desktop: the panel and the scene text top-left (under the fixed logo), the cards bottom-right, the verdict on the right */
+@media (min-width: 960px) {
+  .g2-hud { grid-template-columns: 360px minmax(0, 1fr) auto; grid-template-areas: "panel scene back"; padding: calc(var(--mast) + 8px) 24px 0; }
+  .g2-panel { padding: 16px 18px; border-radius: 12px; box-shadow: 0 2px 14px rgba(43, 36, 32, .12); }
+  .g2-panel__num { font-size: 3.25rem; }
+  .g2-rows { font-size: .9375rem; }
+  .g2-scene { padding: 8px 24px 0 32px; max-width: 36rem; }
+  .g2-line, .g2-q { font-size: 1.3125rem; }
+  .g2-back { align-self: start; width: 44px; min-width: 44px; height: 44px; border: 1.5px solid var(--g2-ink); border-radius: 50%; box-shadow: none; }
+  .g2-cards { left: auto; right: 24px; bottom: 24px; width: 400px; padding: 0; background: none; }
+  .g2-card { padding: 10px 14px; }
+  .g2-end { left: auto; right: 24px; top: auto; bottom: 24px; width: 480px; max-height: calc(100% - var(--mast) - 88px); padding: 22px 24px 80px;   /* 7 Dec: the panel hugs its content (no empty space), anchored at the bottom */
+          border: 0; border-radius: 12px; box-shadow: 0 2px 14px rgba(43, 36, 32, .12); }
+  .g2-end__title { font-size: 1.75rem; }
+  .g2-paid__v { flex-basis: 13em; }
+  .game--g2 .g2-again { right: 48px; bottom: 44px; }
+  .g2-at-end .g2-rows, .g2-at-end .g2-panel__month { display: block; }
+  .g2-at-end .g2-rows { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g2-scene, .g2-cards, .g2-end, .g2-card, .g2-panel__num { transition: none; }
+}
+.reduced-motion .g2-scene, .reduced-motion .g2-cards, .reduced-motion .g2-end { transition: none; }

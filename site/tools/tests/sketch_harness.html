@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Test harness for site/js/sketch/player.js (Task 3). Served over HTTP from site/ (ES modules fail on file://): /tools/tests/sketch_harness.html
+     Driven by sketch_player.py. Not part of the page. Query: ?game=g1|g2 (default g1). window.mk({reducedMotion, saveData}) builds a player on #host. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch player harness</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/css/sketch.css">
+<style>
+  html, body { margin: 0; background: #fff; }
+  #host { width: 100%; height: 100vh; }
+  #below { height: 3000px; }
+</style>
+<script>
+  // Count every requestAnimationFrame request, so the test can show nothing ticks while the scene is scrolled away.
+  window.__raf = 0;
+  (function () { var r = window.requestAnimationFrame; window.requestAnimationFrame = function (f) { window.__raf++; return r.call(window, f); }; })();
+</script>
+</head>
+<body>
+<div id="host"></div>
+<div id="below"></div>
+<div id="host2" style="height:200px"></div>
+<script type="module">
+  import { createSketchPlayer } from '/js/sketch/player.js';
+  var game = new URLSearchParams(location.search).get('game') || 'g1';
+  var n = game === 'g1' ? 8 : 4, slices = [];
+  for (var i = 1; i <= n; i++) slices.push('/tools/tests/fixtures/slices/' + game + '/s' + i + '.svg');
+  window.mk = function (o) {
+    if (window.__player) window.__player.destroy();
+    window.__player = createSketchPlayer(document.getElementById('host'), { game: game, slices: slices, reducedMotion: !!(o && o.reducedMotion), saveData: !!(o && o.saveData), cinema: !!(o && o.cinema) });
+    return true;
+  };
+  // A second player (game 2) on the same page: its id prefixes must not collide with the first
+  window.mkSecond = function () {
+    var s2 = [];
+    for (var i = 1; i <= 4; i++) s2.push('/tools/tests/fixtures/slices/g2/s' + i + '.svg');
+    window.__second = createSketchPlayer(document.getElementById('host2'), { game: 'g2', slices: s2, reducedMotion: false, saveData: false });
+    return true;
+  };
+  window.__ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+{
+ "_note": "Site config read by tools/gen.py and tools/check.py. GOLD.base is the ONE gold (ARCHITECTURE 8). g1/g2 hold the GAME RULES (spec tables, asserted by the oracles); every number is computed from verified-numbers.json.",
+ "GOLD": {
+  "base": "#d9a21b",
+  "ink": "#8C6620"
+ },
+ "site": {
+  "url": "",
+  "datePublished": "",
+  "dateModified": "",
+  "publisherLogoUrl": "",
+  "devStandIns": {
+   "url": "https://example.invalid/rmg-minimum-wage",
+   "date": "2026-12-05"
+  },
+  "_note": "Leave url/datePublished/publisherLogoUrl empty until Mir gives them. With url empty gen.py writes the dev stand-ins (example.invalid, a draft date) so the meta tags are complete for the lint and Lighthouse; check.py --publish FAILS while any stand-in is in index.html or any of these three is empty."
+ },
+ "gameOnlyIds": [
+  "ask_10c_tk",
+  "fob_ask_tk",
+  "fob_cut_tk",
+  "buyer_cut_3c",
+  "game_fixed_share",
+  "game_fixed",
+  "game_total_L1",
+  "game_total_L2",
+  "game_total_L3",
+  "game_low_L2",
+  "game_low_L2_cons",
+  "game_floor_wfp",
+  "game_food_cut",
+  "game_e4_left",
+  "game_kcal_share",
+  "game.price_policy"
+ ],
+ "gameOnlyPrefixes": [
+  "g:",
+  "game_"
+ ],
+ "never2": "\\b(bankrupt\\w*|cushion)\\b",
+ "allowNumerals": [
+  {
+   "re": "\\b200 GSM\\b",
+   "why": "fabric weight in the shirt's name (fob_tee basis)"
+  },
+  {
+   "re": "\\b1\\.58 (?:full-time )?earners\\b",
+   "why": "cpd_earners"
+  }
+ ],
+ "g1": {
+  "notes": 17,
+  "e2MinShort": 4000,
+  "e4LeftRange": [
+   40,
+   2304
+  ],
+  "fixedKeys": [
+   "g:rent",
+   "g:lpg",
+   "g:power",
+   "g:water",
+   "g:soap"
+  ],
+  "receiptIds": [
+   "fixed",
+   "food",
+   "father",
+   "school",
+   "winter",
+   "phone"
+  ],
+  "defaults": {
+   "food": "enough",
+   "father": "full",
+   "school": "paid",
+   "winter": "all",
+   "phone": "p599",
+   "loan": "no"
+  },
+  "sets": {
+   "1": "gate",
+   "2": "bazaar",
+   "3": "shops",
+   "4": "shops",
+   "5": "corner",
+   "6": "corner",
+   "7": "doorway",
+   "8": "home"
+  },
+  "shots": {
+   "1": "gate",
+   "2": "stall",
+   "3": "profile",
+   "4": "stall",
+   "5": "low-rear",
+   "6": "profile",
+   "7": "door-rear",
+   "8": "home-rear"
+  },
+  "lights": {
+   "1": "gate-dusk",
+   "2": "bazaar-bulb",
+   "3": "shops-pharmacy",
+   "4": "shops-stationery",
+   "5": "corner-winter",
+   "6": "corner-kiosk",
+   "7": "doorway-dim",
+   "8": "home-bulb"
+  },
+  "itemOrder": [
+   "food",
+   "fish",
+   "meds",
+   "notebooks",
+   "shawl"
+  ],
+  "itemsFor": {
+   "food": {
+    "enough": [
+     "food",
+     "fish"
+    ],
+    "cut": [
+     "food"
+    ]
+   },
+   "father": {
+    "full": [
+     "meds"
+    ],
+    "insulin": [
+     "meds"
+    ],
+    "none": []
+   },
+   "school": {
+    "paid": [
+     "notebooks"
+    ],
+    "none": []
+   },
+   "winter": {
+    "all": [
+     "shawl"
+    ],
+    "some": [
+     "shawl"
+    ],
+    "none": []
+   },
+   "phone": {
+    "p599": [],
+    "p299": [],
+    "lapse": []
+   }
+  },
+  "homeKeys": [
+   "food",
+   "father",
+   "school",
+   "winter",
+   "phone",
+   "loan"
+  ],
+  "stopOfKey": {
+   "food": 2,
+   "father": 3,
+   "school": 4,
+   "winter": 5,
+   "phone": 6,
+   "loan": 7
+  },
+  "stops": {
+   "1": {
+    "choice": null,
+    "options": [
+     {
+      "id": "fixed",
+      "keys": [
+       "g:rent",
+       "g:lpg",
+       "g:power",
+       "g:water",
+       "g:soap"
+      ],
+      "wentWithout": []
+     }
+    ]
+   },
+   "2": {
+    "choice": "food",
+    "options": [
+     {
+      "id": "enough",
+      "keys": [
+       "g:food_l1",
+       "g:food_l1_other"
+      ],
+      "wentWithout": []
+     },
+     {
+      "id": "cut",
+      "keys": [
+       "g:food_l2"
+      ],
+      "wentWithout": [
+       "food",
+       "fish"
+      ]
+     }
+    ]
+   },
+   "3": {
+    "choice": "father",
+    "options": [
+     {
+      "id": "full",
+      "keys": [
+       "g:insulin",
+       "g:meds",
+       "g:tests"
+      ],
+      "wentWithout": []
+     },
+     {
+      "id": "insulin",
+      "keys": [
+       "g:insulin"
+      ],
+      "wentWithout": [
+       "meds_tests"
+      ]
+     },
+     {
+      "id": "none",
+      "keys": [],
+      "wentWithout": [
+       "father_all"
+      ]
+     }
+    ]
+   },
+   "4": {
+    "choice": "school",
+    "options": [
+     {
+      "id": "paid",
+      "keys": [
+       "g:school"
+      ],
+      "wentWithout": []
+     },
+     {
+      "id": "none",
+      "keys": [],
+      "wentWithout": [
+       "school"
+      ]
+     }
+    ]
+   },
+   "5": {
+    "choice": "winter",
+    "options": [
+     {
+      "id": "all",
+      "keys": [
+       "g:winter"
+      ],
+      "wentWithout": []
+     },
+     {
+      "id": "some",
+      "keys": [
+       "g:winter_some"
+      ],
+      "wentWithout": [
+       "own_sweater"
+      ]
+     },
+     {
+      "id": "none",
+      "keys": [],
+      "wentWithout": [
+       "winter"
+      ]
+     }
+    ]
+   },
+   "6": {
+    "choice": "phone",
+    "options": [
+     {
+      "id": "p599",
+      "keys": [
+       "g:phone"
+      ],
+      "wentWithout": []
+     },
+     {
+      "id": "p299",
+      "keys": [
+       "g:phone_low"
+      ],
+      "wentWithout": []
+     },
+     {
+      "id": "lapse",
+      "keys": [],
+      "wentWithout": [
+       "phone"
+      ]
+     }
+    ]
+   },
+   "7": {
+    "choice": "loan",
+    "options": [
+     {
+      "id": "no",
+      "keys": [],
+      "wentWithout": []
+     },
+     {
+      "id": "yes",
+      "keys": [],
+      "wentWithout": []
+     }
+    ]
+   },
+   "8": {
+    "choice": null,
+    "options": [
+     {
+      "id": "again",
+      "keys": [],
+      "wentWithout": []
+     }
+    ]
+   }
+  }
+ },
+ "g2": {
+  "_note": "Game 2 v2 (7 Dec 2026, Mir): one shirt, three hands. Stop 1 the raise (one option), stop 2 the buyer's answer, stop 3 Kabir's wage, stop 4 the verdict. Mir lifted the old never-show rule on profit and loss.",
+  "lines": 6,
+  "stopIds": {
+   "1": "raise",
+   "2": "buyer",
+   "3": "payday",
+   "4": "end"
+  },
+  "defaults": {
+   "buyer": "no",
+   "wage": "w17000"
+  },
+  "options": {
+   "1": [
+    "go"
+   ],
+   "2": [
+    "yes",
+    "no",
+    "cut"
+   ],
+   "3": [
+    "w12500",
+    "w17000",
+    "w25166"
+   ],
+   "4": [
+    "again"
+   ]
+  },
+  "stopOfKey": {
+   "buyer": 2,
+   "wage": 3
+  }
+ },
+ "derivedTokens": {
+  "method.game2": [
+   "26",
+   "2.82"
+  ],
+  "close.aria": [
+   "17",
+   "1000"
+  ],
+  "seo.og_image_alt": [
+   "1000"
+  ],
+  "c12.tip.pl": [
+   "4"
+  ],
+  "c12.tip.wfp": [
+   "4"
+  ],
+  "c12.tip.diet": [
+   "4",
+   "30"
+  ]
+ }
+}
