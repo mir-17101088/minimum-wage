@@ -41,3 +41,13 @@ T6, T7 and T8 are complete and reviewed. T9a and T9b-1 are complete and reviewed
 
 ## Session 15 (7 Dec 2026)
 T9b-2 (light dusk hero from the R17 gate slice, sky carry-over, paper harmony, methodology minors), the final Opus review and its fix wave are complete and reviewed. Lighthouse mobile: perf 99, a11y/bp/seo 100. All gates green. Blocks publication: Jahin's source notes and the live URL/date/publisher logo (I1). Mir's notes: docs/review/session-15/REVIEW.md. The CSS now ships as one built file: run bundle.mjs after any CSS edit.
+
+## Session 16 (7 Dec 2026)
+Mir's feedback round; all done, all gates green, pushed to GitHub (private repo mir-17101088/minimum-wage, branch main; Vercel root dir = site, no build). Nothing deployed.
+- Living-wage ladder (chart 12): the chart pins full-screen; each paragraph is a text box that rises from the bottom, leaves off the top, and lights its step on entry (phones: over the chart; 960px up: left column). Sources note under the chart removed. steps.js wide trigger now 80% down. charts_qa updated for the full-screen layout.
+- Georgia everywhere: a :root override at the top of css/story.css (kit tokens.css stays byte-identical); the web-font preloads are removed. Android has no Georgia (falls back to the phone's serif).
+- Section break raised to 5 / 6.5 / 8rem; more room around charts 3 and 4; chart 4 has a wider label column and a rule between lanes.
+- Hero: concept B "Banknote thread" (indigo guilloché in threads, gold medallion, white logo, no figures), built by make_hero_art.py into hero_art.html; static under reduced motion/Save-Data/no-JS. Concepts in lab/hero-v2/.
+- Game 2 rebuilt ("one shirt, three hands", plan lab/g2-v2/PLAN.md): per-shirt money panel (buyer pays / materials ~$2.82 / wages / Kabir keeps), the raise, then the buyer ($3.60 illustrative / $3.50 / $3.47), then Kabir's wage (Tk 12,500 / 17,000 / 25,166): 9 outcomes, 7 endings with "Who paid?". Mir overrode the no-profit/loss rule; margin framed as the 7.34% (margin_2024) with the 2-3% (margin_ceo) line; wage share at BGMEA's 12%. One tap commits (no "Go with this"). Verdict panel hugs its content on desktop. Oracle/tests rewritten (game2_oracle, g2_flow, g2_math, owner_paths.py).
+- Removed: the closing "Her month" snapshot, all footer bylines (JSON-LD author kept), the "Prices and sources" table (and the method/game lines pointing to it).
+- Publish blockers left (check.py, 5): survey details slot; site.url, datePublished, publisherLogoUrl in game.config.json; the example.invalid dev URL.
